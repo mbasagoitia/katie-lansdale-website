@@ -1,6 +1,7 @@
 import type {Metadata} from "next"
 import Image from "next/image"
 import QRCode from "qrcode"
+import {externalUrl} from "@/lib/external-url"
 import {getPageById, getPageMetadata} from "@/sanity/data/pages"
 import {urlFor} from "@/sanity/lib/image"
 import type {DonationOption, SanityImage} from "@/types/page"
@@ -30,7 +31,7 @@ export default async function DonationsPage() {
   const options = page?.donationOptions?.length ? page.donationOptions : fallbackOptions
   const cards = await Promise.all(options.map(async (option) => ({
     option,
-    generatedQrCode: option.donationUrl ? await makeQrCode(option.donationUrl) : null,
+    generatedQrCode: (option.qrCodeMode === "automatic" || (!option.qrCodeMode && !option.qrCode?.asset)) && externalUrl(option.donationUrl) ? await makeQrCode(externalUrl(option.donationUrl)!) : null,
   })))
 
   return <main className={styles.page}>
@@ -59,25 +60,28 @@ async function makeQrCode(url: string): Promise<string | null> {
 }
 
 function DonationCard({option, generatedQrCode}: {option: DonationOption; generatedQrCode: string | null}) {
-  const customQrCode = qrCodeUrl(option.qrCode)
+  const customQrCode = option.qrCodeMode === "custom" || !option.qrCodeMode ? qrCodeUrl(option.qrCode) : null
   const qrCode = customQrCode || generatedQrCode
-  const donationIsReady = Boolean(option.donationUrl)
+  const donationUrl = externalUrl(option.donationUrl)
+  const donationIsReady = Boolean(donationUrl)
 
-  return <article className={styles.card}>
+  const showQrPanel = option.qrCodeMode !== "none"
+
+  return <article className={`${styles.card} ${!showQrPanel ? styles.cardWithoutQr : ""}`}>
     <div className={styles.cardContent}>
       {option.organization && <p className={styles.organization}>{option.organization}</p>}
       <h2>{option.title}</h2>
       {option.description ? <p className={styles.description}>{option.description}</p> : <p className={styles.comingSoon}>Donation details will be added soon.</p>}
-      {donationIsReady ? <a className={styles.button} href={option.donationUrl} target="_blank" rel="noreferrer">{option.linkLabel || "Donate online"} <span aria-hidden="true">↗</span></a> : <span className={styles.pending}>{option.linkLabel || "Donation link coming soon"}</span>}
+      {donationIsReady ? <a className={styles.button} href={donationUrl} target="_blank" rel="noreferrer">{option.linkLabel || "Donate online"} <span aria-hidden="true">↗</span></a> : <span className={styles.pending}>{option.linkLabel || "Donation link coming soon"}</span>}
     </div>
 
-    <aside className={styles.qrPanel} aria-label={donationIsReady ? `Donate to ${option.title} from your phone` : undefined}>
+    {showQrPanel && <aside className={styles.qrPanel} aria-label={donationIsReady ? `Donate to ${option.title} from your phone` : undefined}>
       {qrCode ? <>
         <p className={styles.qrLabel}>Donate from your phone</p>
-        {customQrCode ? <Image className={styles.qrCode} src={customQrCode} alt={option.qrCode?.alt || `QR code to donate to ${option.title}`} width={280} height={280} /> : <img className={styles.qrCode} src={qrCode} alt={`QR code to donate to ${option.title}`} width={280} height={280} />}
+        {customQrCode ? <Image className={styles.qrCode} src={customQrCode} alt={donationIsReady ? "" : `QR code to donate to ${option.title}`} width={280} height={280} /> : <img className={styles.qrCode} src={qrCode} alt="" width={280} height={280} />}
         <p className={styles.qrHelp}>Scan to open the donation form.</p>
       </> : <p className={styles.qrPending}>A mobile donation code will appear here when the link is ready.</p>}
-    </aside>
+    </aside>}
   </article>
 }
 

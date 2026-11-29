@@ -25,8 +25,11 @@ export default async function About() {
 
 function AboutPage({page}: {page: Awaited<ReturnType<typeof getPageById>>}) {
   const heroImageUrl = page?.heroImage?.asset
-    ? urlFor(page.heroImage as SanityImageSource).width(900).height(1350).fit("crop").url()
+    ? urlFor(page.heroImage as SanityImageSource).width(1200).url()
     : null
+  const heroDimensions = page?.heroImage?.asset?.metadata?.dimensions
+  const heroWidth = heroDimensions?.width || 4480
+  const heroHeight = heroDimensions?.height || 6720
   const title = page?.title || aboutPageSeed.title
   const tagline = page?.aboutTagline || aboutPageSeed.excerpt
   const introduction = page?.aboutIntroduction?.length ? page.aboutIntroduction : aboutPageSeed.introduction
@@ -39,8 +42,8 @@ function AboutPage({page}: {page: Awaited<ReturnType<typeof getPageById>>}) {
           className={styles.portrait}
           src={heroImageUrl || "/images/headshots/headshot-3.jpg"}
           alt={page?.heroImage?.alt || "Katie Lansdale"}
-          width={4480}
-          height={6720}
+          width={heroWidth}
+          height={heroHeight}
           sizes="(max-width: 1099px) 350px, 430px"
           placeholder="blur"
           blurDataURL={warmImagePlaceholder}

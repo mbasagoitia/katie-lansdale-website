@@ -1,7 +1,6 @@
 import type {SanityImageSource} from "@sanity/image-url"
 import styles from "./page.module.css"
-import PhotoSlider from "@/components/home/PhotoSlider/PhotoSlider"
-import QuoteSlider from "@/components/home/QuoteSlider/QuoteSlider"
+import HomeHero from "@/components/home/HomeHero/HomeHero"
 import FeaturedInBar from "@/components/home/FeaturedInBar/FeaturedInBar"
 import {getPageById} from "@/sanity/data/pages"
 import {urlFor} from "@/sanity/lib/image"
@@ -16,10 +15,13 @@ export default async function Home() {
 
   return <section className={styles.hero}>
     <div className={styles.visualStage}>
-      <PhotoSlider photos={gallery} />
-      <div className={styles.quoteWrapper}>
-      <QuoteSlider quotes={quotes} />
-      </div>
+      <HomeHero
+        photos={gallery}
+        quotes={quotes}
+        quoteWrapperClassName={styles.quoteWrapper}
+        quoteLeftClassName={styles.quoteOnLeft}
+        quoteRightClassName={styles.quoteOnRight}
+      />
     </div>
     <FeaturedInBar items={featuredIn} />
   </section>

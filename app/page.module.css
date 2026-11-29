@@ -22,31 +22,8 @@
 }
 
 @media (min-width: 1100px) {
-  .quoteWrapper {
-    animation: quoteSideAndFade 78s linear infinite;
-  }
-}
-
-@keyframes quoteSideAndFade {
-  0%, 14.1% { opacity: 1; transform: translateX(clamp(90px, 11vw, 230px)); }
-  15.38% { opacity: 0; transform: translateX(clamp(90px, 11vw, 230px)); }
-  15.39% { opacity: 0; transform: translateX(clamp(-230px, -11vw, -90px)); }
-  16.67%, 30.77% { opacity: 1; transform: translateX(clamp(-230px, -11vw, -90px)); }
-  32.05% { opacity: 0; transform: translateX(clamp(-230px, -11vw, -90px)); }
-  32.06% { opacity: 0; transform: translateX(clamp(90px, 11vw, 230px)); }
-  33.33%, 47.44% { opacity: 1; transform: translateX(clamp(90px, 11vw, 230px)); }
-  48.72% { opacity: 0; transform: translateX(clamp(90px, 11vw, 230px)); }
-  48.73% { opacity: 0; transform: translateX(clamp(-230px, -11vw, -90px)); }
-  50%, 64.1% { opacity: 1; transform: translateX(clamp(-230px, -11vw, -90px)); }
-  65.38% { opacity: 0; transform: translateX(clamp(-230px, -11vw, -90px)); }
-  65.39% { opacity: 0; transform: translateX(clamp(90px, 11vw, 230px)); }
-  66.67%, 80.77% { opacity: 1; transform: translateX(clamp(90px, 11vw, 230px)); }
-  82.05% { opacity: 0; transform: translateX(clamp(90px, 11vw, 230px)); }
-  82.06% { opacity: 0; transform: translateX(clamp(-230px, -11vw, -90px)); }
-  83.33%, 97.44% { opacity: 1; transform: translateX(clamp(-230px, -11vw, -90px)); }
-  98.72% { opacity: 0; transform: translateX(clamp(-230px, -11vw, -90px)); }
-  98.73% { opacity: 0; transform: translateX(clamp(90px, 11vw, 230px)); }
-  100% { opacity: 1; transform: translateX(clamp(90px, 11vw, 230px)); }
+  .quoteOnLeft { transform: translateX(clamp(-230px, -11vw, -90px)); }
+  .quoteOnRight { transform: translateX(clamp(90px, 11vw, 230px)); }
 }
 
 
@@ -74,5 +51,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .quoteWrapper { animation: none; }
+  .quoteWrapper { transition: none; }
 }

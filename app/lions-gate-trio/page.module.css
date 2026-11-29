@@ -81,6 +81,7 @@
 .newsText { padding: 55px 10%; }
 .news:not(.newsWithImage) .newsText { padding: 0; }
 .news h2 { margin: 0; font-family: var(--font-cormorant), serif; font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 400; line-height: 1; }
+.news h2 a { color: inherit; text-decoration: underline; text-decoration-color: #a86c34; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .newsContent { margin-top: 24px; font-size: 1.2rem; line-height: 1.75; }
 .newsContent p { margin: 0; }
 .newsContent a { color: #7b4220; font-weight: 700; text-decoration-color: #a86c34; text-underline-offset: 4px; }

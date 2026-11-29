@@ -57,8 +57,10 @@ function PresentationSection({entries}: {entries: PresentationEntry[]}) {
     <div className={styles.presentationList}>
       {entries.map((entry) => <article className={styles.presentation} key={entry._key}>
         <div className={styles.meta}>{[entry.event, entry.date].filter(Boolean).join(" · ")}</div>
-        <h3>{entry.title}</h3>
-        {entry.description && <p>{entry.description}</p>}
+        <div>
+          <h3>{entry.title}</h3>
+          {entry.description && <p>{entry.description}</p>}
+        </div>
       </article>)}
     </div>
   </section>

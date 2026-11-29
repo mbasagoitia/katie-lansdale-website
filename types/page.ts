@@ -1,7 +1,16 @@
 export type SanityImage = {
   _type?: "image"
   alt?: string
-  asset?: unknown
+  asset?: {
+    _id?: string
+    url?: string
+    metadata?: {
+      dimensions?: {
+        width?: number
+        height?: number
+      }
+    }
+  }
 }
 
 export type PageQuote = {
@@ -35,7 +44,6 @@ export type TrioNewsItem = {
   description?: string
   image?: SanityImage
   linkUrl?: string
-  linkLabel?: string
 }
 
 export type TrioRecording = {
@@ -57,6 +65,7 @@ export type TrioEvent = {
   image?: SanityImage
   imageUrl?: string
   imageAlt?: string
+  imagePosition?: string
   url?: string
 }
 
@@ -82,6 +91,7 @@ export type DonationOption = {
   donationUrl?: string
   linkLabel?: string
   qrCode?: SanityImage
+  qrCodeMode?: "automatic" | "custom" | "none"
 }
 
 export type PublicationEntry = {
@@ -133,6 +143,7 @@ export type CmsPage = {
   aboutTagline?: string
   excerpt?: string
   heroImage?: SanityImage
+  heroImagePosition?: string
   aboutIntroduction?: TypedObject[]
   aboutBiographySections?: AboutBiographySection[]
   content?: TypedObject[]
@@ -140,10 +151,8 @@ export type CmsPage = {
   quotes?: PageQuote[]
   featuredIn?: FeaturedInItem[]
   trioMembers?: TrioMember[]
-  trioAboutLabel?: string
   trioAboutHeading?: string
   trioStatement?: string
-  trioNewsLabel?: string
   trioNewsItems?: TrioNewsItem[]
   trioNews?: TypedObject[]
   trioNewsHeading?: string
@@ -152,17 +161,11 @@ export type CmsPage = {
   trioRecordings?: TrioRecording[]
   trioEvents?: TrioEvent[]
   trioWebsiteUrl?: string
-  trioListenLabel?: string
-  trioListenHeading?: string
-  trioListenLinkLabel?: string
-  trioEventsLabel?: string
-  trioEventsHeading?: string
-  trioEventsLinkLabel?: string
   trioCtaText?: string
-  trioCtaLinkLabel?: string
   projectCards?: ProjectCard[]
   donationOptions?: DonationOption[]
   contactImage?: SanityImage
+  contactImagePosition?: string
   contactFormHeading?: string
   publications?: PublicationEntry[]
   presentations?: PresentationEntry[]
@@ -171,10 +174,8 @@ export type CmsPage = {
   pressKitLongBio?: TypedObject[]
   pressKitPhotos?: PressPhoto[]
   reviews?: CmsReview[]
+  selectedReviewKeys?: string[]
   selectedReviews?: CmsReview[]
-  pressKitContactLabel?: string
-  pressKitContactHeading?: string
-  pressKitContactLinkLabel?: string
   pressKitContactDescription?: string
   watchListenAlbums?: ProductReference[]
   watchListenSingles?: ProductReference[]

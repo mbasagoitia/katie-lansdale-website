@@ -6,6 +6,7 @@ import {getPageMetadata} from "@/sanity/data/pages"
 import {urlFor} from "@/sanity/lib/image"
 import type {HighlightedEvent, NewsItem} from "@/types/newsAndEvents"
 import styles from "./page.module.css"
+import {externalUrl} from "@/lib/external-url"
 
 export const revalidate = 60
 
@@ -20,7 +21,7 @@ export default async function NewsAndEventsPage() {
   const topMonth = nextEvent ? monthLabel(eventStartDate(nextEvent)) : (news[0] ? monthLabel(news[0].date) : monthLabel(new Date().toISOString()))
 
   return <main className={styles.page} data-quiet-background>
-    <header className={styles.header}><h1>{topMonth}</h1></header>
+    {!news.length && eventMonths.length > 0 && <header className={styles.header}><h1 className={styles.monthHeading}>{topMonth}</h1></header>}
 
     {news.length > 0 && <section className={styles.contentSection} aria-labelledby="news-heading">
       <h2 className={styles.sectionHeading} id="news-heading">News</h2>
@@ -30,7 +31,7 @@ export default async function NewsAndEventsPage() {
     {eventMonths.length > 0 && <section className={styles.contentSection} aria-labelledby="events-heading">
       <h2 className={styles.sectionHeading} id="events-heading">Highlighted Events</h2>
       {eventMonths.map((group, index) => <div className={styles.monthGroup} key={group.key}>
-        {index > 0 && <h2 className={styles.monthHeading}>{group.label}</h2>}
+        {(index > 0 || news.length > 0) && <h2 className={styles.monthHeading}>{group.label}</h2>}
         <div className={styles.list} aria-label={`Highlighted events for ${group.label}`}>{group.events.map((event) => <EventCard key={event._key} event={event} />)}</div>
       </div>)}
     </section>}
@@ -64,11 +65,19 @@ function EventCard({event}: {event: HighlightedEvent}) {
 
 function ItemImage({image}: {image?: NewsItem["image"]}) {
   const imageUrl = image ? urlFor(image as SanityImageSource).width(900).url() : null
-  return <div className={styles.media}>{imageUrl ? <Image src={imageUrl} alt={image?.alt || ""} fill sizes="(max-width: 700px) 100vw, 300px" /> : <div className={styles.imagePlaceholder} aria-label="Placeholder image"><span>Placeholder<br />Image</span></div>}</div>
+  const dimensions = image?.asset?.metadata?.dimensions
+  const width = dimensions?.width || 900
+  const height = dimensions?.height || 600
+
+  return <div className={styles.media}>{imageUrl
+    ? <Image className={styles.image} src={imageUrl} alt={image?.alt || ""} width={width} height={height} sizes="(max-width: 720px) 100vw, 300px" />
+    : <div className={styles.imagePlaceholder} aria-label="Placeholder image"><span>Placeholder<br />Image</span></div>
+  }</div>
 }
 
 function LinkedTitle({title, href}: {title: string; href?: string}) {
-  return href ? <a href={href} target="_blank" rel="noreferrer">{title} <span aria-hidden="true">↗</span></a> : title
+  const url = externalUrl(href)
+  return url ? <a href={url} target="_blank" rel="noreferrer">{title} <span aria-hidden="true">↗</span></a> : title
 }
 
 function groupEventsByMonth(events: HighlightedEvent[]) {

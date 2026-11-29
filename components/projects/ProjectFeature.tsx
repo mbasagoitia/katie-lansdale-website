@@ -4,6 +4,7 @@ import Image from "next/image"
 import {useEffect, useState} from "react"
 import type {ProjectCard} from "@/types/page"
 import {warmImagePlaceholder} from "@/lib/image-placeholder"
+import {externalUrl} from "@/lib/external-url"
 import {urlFor} from "@/sanity/lib/image"
 import type {SanityImageSource} from "@sanity/image-url"
 import styles from "./ProjectFeature.module.css"
@@ -12,7 +13,8 @@ export default function ProjectFeature({card}: {card: ProjectCard}) {
   const [isOpen, setIsOpen] = useState(false)
   const action = card.contentAction || (card.linkUrl ? "link" : card.details ? "details" : "none")
   const hasDetails = action === "details" && Boolean(card.details)
-  const hasLink = action === "link" && Boolean(card.linkUrl)
+  const linkUrl = externalUrl(card.linkUrl)
+  const hasLink = action === "link" && Boolean(linkUrl)
   const imageUrl = card.image?.asset ? urlFor(card.image as SanityImageSource).width(1200).url() : card.imageUrl
 
   useEffect(() => {
@@ -40,7 +42,7 @@ export default function ProjectFeature({card}: {card: ProjectCard}) {
 
   return <>
     {hasLink
-      ? <a className={styles.card} href={card.linkUrl} target="_blank" rel="noreferrer">{content}</a>
+      ? <a className={styles.card} href={linkUrl} target="_blank" rel="noreferrer">{content}</a>
       : hasDetails
         ? <button className={styles.card} type="button" onClick={() => setIsOpen(true)} aria-haspopup="dialog">{content}</button>
         : <article className={styles.card}>{content}</article>}

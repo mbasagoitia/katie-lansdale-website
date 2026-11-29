@@ -1,8 +1,8 @@
 export const sitePages = [
   {id: "page-home", title: "Home", path: "/"},
   {id: "page-about", title: "About", path: "/about"},
-  {id: "page-watch-listen", title: "Watch / Listen", path: "/watch-listen"},
   {id: "page-lions-gate-trio", title: "Lions Gate Trio", path: "/lions-gate-trio"},
+  {id: "page-watch-listen", title: "Watch / Listen", path: "/watch-listen"},
   {id: "page-photos-press-kit", title: "Photos & Press Kit", path: "/photos-press-kit"},
   {id: "page-reviews", title: "Reviews", path: "/reviews"},
   {id: "page-publications", title: "Publications & Presentations", path: "/publications"},

@@ -7,6 +7,7 @@
 
 .options { display: grid; gap: 34px; }
 .card { display: grid; grid-template-columns: minmax(0, 1fr) 264px; min-height: 310px; border: 1px solid #dfcdbc; background: rgba(255, 252, 248, .82); box-shadow: 0 16px 35px rgba(92, 58, 33, .08); }
+.cardWithoutQr { grid-template-columns: minmax(0, 1fr); }
 .cardContent { display: flex; flex-direction: column; align-items: flex-start; padding: 49px 58px; }
 .organization { margin-bottom: 13px; }
 .card h2 { font-size: clamp(2.15rem, 3.5vw, 3rem); line-height: .98; }
@@ -28,5 +29,5 @@
   .excerpt { margin-bottom: 52px; }
   .card { grid-template-columns: 1fr; }
   .cardContent { padding: 39px 32px; }
-  .qrPanel { min-height: 240px; border-top: 1px solid #dfcdbc; border-left: 0; }
+  .qrPanel { display: none; }
 }

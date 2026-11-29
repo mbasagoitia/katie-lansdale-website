@@ -1,6 +1,7 @@
 import {CalendarIcon} from "@sanity/icons"
 import {defineField, defineType} from "sanity"
 import ExpirationDateTimeInput from "../../components/ExpirationDateTimeInput"
+import {externalUrl} from "../../../lib/external-url"
 
 export default defineType({
   name: "highlightedEvent",
@@ -41,7 +42,7 @@ export default defineType({
     defineField({name: "description", title: "Description", type: "text", rows: 5, validation: (Rule) => Rule.required()}),
     defineField({name: "location", title: "Venue and location", type: "string"}),
     defineField({name: "image", title: "Photo", type: "image", options: {hotspot: true}, fields: [defineField({name: "alt", title: "Alternative text", type: "string"})]}),
-    defineField({name: "linkUrl", title: "Link", description: "Optional full URL. When set, the title links there.", type: "url", validation: (Rule) => Rule.uri({scheme: ["http", "https"]})}),
+    defineField({name: "linkUrl", title: "Link", description: "When set, the title links there.", type: "string", validation: (Rule) => Rule.custom((value) => !value || !!externalUrl(value) || "Enter a valid website address, such as google.com.")}),
     defineField({name: "expirationMode", title: "Expiration", description: "Choose a date and time to unlist this event from your website. The default expiration is 10pm on the event end date, if included.", type: "string", initialValue: "expire", options: {layout: "radio", list: [{title: "Expire", value: "expire"}, {title: "Do not expire", value: "never"}]}}),
     defineField({name: "expirationAt", title: "Expiration date and time", type: "datetime", hidden: ({parent}) => parent?.expirationMode === "never", components: {input: ExpirationDateTimeInput}}),
   ],

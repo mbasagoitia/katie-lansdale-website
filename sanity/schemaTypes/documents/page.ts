@@ -3,6 +3,9 @@ import {defineArrayMember, defineField, defineType} from "sanity";
 import {getSitePageById} from "../../sitePages";
 import SelectedReviewsInput from "../../components/SelectedReviewsInput";
 import ExpirationDateTimeInput from "../../components/ExpirationDateTimeInput";
+import BiographySectionsInput from "../../components/BiographySectionsInput";
+import {externalUrl} from "../../../lib/external-url";
+import QrCodeModeInput from "../../components/QrCodeModeInput";
 
 const isNotLionsGateTrioPage = (documentId?: string) => documentId !== "page-lions-gate-trio";
 const isNotAboutPage = (documentId?: string) => documentId !== "page-about";
@@ -66,6 +69,14 @@ export default defineType({
     }),
 
     defineField({
+      name: "heroImagePosition",
+      title: "Image focal point",
+      description: "Optional image position for the image crop. Enter one of: • left top • center top • right top • left center • center • right center • left bottom • center bottom • right bottom",
+      type: "string",
+      hidden: ({document}) => isNotLionsGateTrioPage(document?._id?.replace(/^drafts\./, "")),
+    }),
+
+    defineField({
       name: "aboutTagline",
       title: "Tagline",
       description: "Tagline shown before the first biography paragraph",
@@ -98,9 +109,10 @@ export default defineType({
     defineField({
       name: "aboutBiographySections",
       title: "Biography sections",
-      description: "Add, remove, or drag sections to reorder them. Separate multiple paragraphs within a section with a blank line.",
+      description: "Edit each heading and paragraph directly below. Add, remove, or use the arrows to reorder sections; use a blank line between paragraphs.",
       type: "array",
       hidden: ({document}) => isNotAboutPage(document?._id?.replace(/^drafts\./, "")),
+      components: {input: BiographySectionsInput},
       of: [defineArrayMember({
         type: "object",
         fields: [
@@ -133,11 +145,11 @@ export default defineType({
           defineField({name: "category", title: "Category", type: "string", description: "For example: Ensemble, Workshop, or Festival."}),
           defineField({name: "description", title: "Description", type: "text", rows: 4, validation: (Rule) => Rule.required()}),
           defineField({name: "image", title: "Card image", description: "Upload or choose an image from the media library.", type: "image", options: {hotspot: true}, fields: [defineField({name: "alt", title: "Alternative text", type: "string"})]}),
-          defineField({name: "imagePosition", title: "Image focal point", description: "Optional CSS position for the card crop, for example: left center, center, or right center.", type: "string"}),
+          defineField({name: "imagePosition", title: "Image focal point", description: "Optional image position for the card crop. Enter one of: • left top • center top • right top • left center • center • right center • left bottom • center bottom • right bottom", type: "string"}),
           defineField({
             name: "contentAction",
             title: "Card click behavior",
-            description: "Choose either a website/event link or an expanded description. A link takes visitors away from the site; an expanded description opens a detail window. If neither is selected, the card is not clickable.",
+            description: "Choose either a website/event link or an expanded description. A link takes users to an outside event or announcement page that you specify; an expanded description opens a detail window. If neither is selected, the card is not clickable. An expanded description does not display when a link is used.",
             type: "string",
             options: {layout: "radio", list: [
               {title: "Open an expanded description", value: "details"},
@@ -158,12 +170,12 @@ export default defineType({
           defineField({
             name: "linkUrl",
             title: "Website or event link",
-            description: "Required when ‘Open a website or event link’ is selected. An expanded description does not display when a link is used.",
-            type: "url",
-            validation: (Rule) => Rule.uri({scheme: ["http", "https"]}).custom((value, context) => (context.parent as {contentAction?: string} | undefined)?.contentAction !== "link" || value ? true : "Add a link, or choose a different card click behavior."),
+            description: "Required when ‘Open a website or event link’ is selected.",
+            type: "string",
+            validation: (Rule) => Rule.custom((value, context) => !value ? ((context.parent as {contentAction?: string} | undefined)?.contentAction !== "link" || "Add a link, or choose a different card click behavior.") : (!!externalUrl(value) || "Enter a valid website address, such as google.com.")),
             hidden: ({parent}) => (parent?.contentAction || (parent?.linkUrl ? "link" : parent?.details ? "details" : "none")) !== "link",
           }),
-          defineField({name: "linkLabel", title: "Link label", type: "string", initialValue: "Learn more", hidden: ({parent}) => (parent?.contentAction || (parent?.linkUrl ? "link" : parent?.details ? "details" : "none")) === "none"}),
+          defineField({name: "linkLabel", title: "Card action text", description: "Text shown on the card to invite visitors to open it.", type: "string", initialValue: "Learn more", hidden: ({parent}) => (parent?.contentAction || (parent?.linkUrl ? "link" : parent?.details ? "details" : "none")) === "none"}),
           defineField({name: "imageUrl", title: "Legacy image URL", type: "url", hidden: () => true, readOnly: true, deprecated: {reason: "Use Card image instead."}}),
         ],
         preview: {select: {title: "title", subtitle: "category", media: "image"}},
@@ -174,18 +186,20 @@ export default defineType({
     defineField({
       name: "donationOptions",
       title: "Ways to Donate",
-      description: "Add each organization or fund visitors can support. A QR code is generated automatically from the donation link; upload a custom code only if you prefer one.",
+      description: "Add each organization or fund visitors can support and choose whether to show a QR code.",
       type: "array",
       hidden: ({document}) => !isDonationsPage(document?._id?.replace(/^drafts\./, "")),
       of: [defineArrayMember({
         type: "object",
+        initialValue: {qrCodeMode: "automatic"},
         fields: [
           defineField({name: "title", title: "Fund or project name", type: "string", validation: (Rule) => Rule.required()}),
           defineField({name: "organization", title: "Organization", type: "string"}),
           defineField({name: "description", title: "Description", type: "text", rows: 4}),
-          defineField({name: "donationUrl", title: "Donation link", description: "Paste the full donation-page URL. Leave blank until the fund is ready to receive gifts.", type: "url", validation: (Rule) => Rule.uri({scheme: ["http", "https"]})}),
+          defineField({name: "donationUrl", title: "Donation link", description: "Enter the donation-page address. Leave blank until the fund is ready to receive gifts.", type: "string", validation: (Rule) => Rule.custom((value) => !value || !!externalUrl(value) || "Enter a valid website address, such as google.com.")}),
           defineField({name: "linkLabel", title: "Donation button label", type: "string", initialValue: "Donate online"}),
-          defineField({name: "qrCode", title: "Custom QR code (optional)", description: "If blank, the website automatically creates a scannable QR code from the donation link.", type: "image", options: {hotspot: false}, fields: [defineField({name: "alt", title: "Alternative text", type: "string"})]}),
+          defineField({name: "qrCodeMode", title: "QR code", description: "You can upload a custom QR code you already made or the website will automatically generate a QR code from the provided link.", type: "string", components: {input: QrCodeModeInput}, options: {layout: "radio", list: [{title: "Automatically generate QR code from link", value: "automatic"}, {title: "Upload custom QR code", value: "custom"}, {title: "Do not include QR code", value: "none"}]}}),
+          defineField({name: "qrCode", title: "Custom QR code", description: "Upload a QR code that opens this donation page.", type: "image", options: {hotspot: false}, hidden: ({parent}) => !!parent?.qrCodeMode && parent.qrCodeMode !== "custom", validation: (Rule) => Rule.custom((value, context) => (context.parent as {qrCodeMode?: string} | undefined)?.qrCodeMode !== "custom" || !!value?.asset || "Upload a QR code or choose another option."), fields: [defineField({name: "alt", title: "Alternative text", type: "string", hidden: true})]}),
         ],
         preview: {select: {title: "title", subtitle: "organization", media: "qrCode"}},
       })],
@@ -199,6 +213,14 @@ export default defineType({
       type: "image",
       options: {hotspot: true},
       fields: [defineField({name: "alt", title: "Alternative text", type: "string"})],
+      hidden: ({document}) => document?._id?.replace(/^drafts\./, "") !== "page-contact",
+    }),
+
+    defineField({
+      name: "contactImagePosition",
+      title: "Image focal point",
+      description: "Optional image position for the image crop. Enter one of: • left top • center top • right top • left center • center • right center • left bottom • center bottom • right bottom",
+      type: "string",
       hidden: ({document}) => document?._id?.replace(/^drafts\./, "") !== "page-contact",
     }),
 
@@ -279,6 +301,23 @@ export default defineType({
     }),
 
     defineField({
+      name: "pressKitPhotos",
+      title: "Press Photos",
+      description: "Approved press photos",
+      type: "array",
+      hidden: ({document}) => !isPhotosPressKitPage(document?._id?.replace(/^drafts\./, "")),
+      of: [defineArrayMember({
+        type: "object",
+        fields: [
+          defineField({name: "image", title: "Photo", type: "image", options: {hotspot: true}, fields: [defineField({name: "alt", title: "Alternative text", type: "string"})], validation: (Rule) => Rule.required()}),
+          defineField({name: "label", title: "Photo label", type: "string", description: "For example: Headshot 1 — color."}),
+        ],
+        preview: {select: {title: "label", media: "image"}},
+      })],
+      validation: (Rule) => Rule.max(12),
+    }),
+
+    defineField({
       name: "pressKitShortBio",
       title: "Short Bio",
       description: "A concise biography for presenters, programs, and media listings.",
@@ -297,23 +336,6 @@ export default defineType({
         type: "block",
         styles: [{title: "Normal", value: "normal"}],
       })],
-    }),
-
-    defineField({
-      name: "pressKitPhotos",
-      title: "Press Photos",
-      description: "Approved press photos",
-      type: "array",
-      hidden: ({document}) => !isPhotosPressKitPage(document?._id?.replace(/^drafts\./, "")),
-      of: [defineArrayMember({
-        type: "object",
-        fields: [
-          defineField({name: "image", title: "Photo", type: "image", options: {hotspot: true}, fields: [defineField({name: "alt", title: "Alternative text", type: "string"})], validation: (Rule) => Rule.required()}),
-          defineField({name: "label", title: "Photo label", type: "string", description: "For example: Headshot 1 — color."}),
-        ],
-        preview: {select: {title: "label", media: "image"}},
-      })],
-      validation: (Rule) => Rule.max(12),
     }),
 
     defineField({
@@ -341,26 +363,29 @@ export default defineType({
 
     defineField({
       name: "pressKitContactLabel",
-      title: "Get in touch label",
+      title: "Get in touch label (Deprecated)",
       type: "string",
-      initialValue: "For presenters & media",
-      hidden: ({document}) => !isPhotosPressKitPage(document?._id?.replace(/^drafts\./, "")),
+      deprecated: {reason: "The contact section always uses the For presenters & media label."},
+      readOnly: true,
+      hidden: () => true,
     }),
 
     defineField({
       name: "pressKitContactHeading",
-      title: "Get in touch heading",
+      title: "Get in touch heading (Deprecated)",
       type: "string",
-      initialValue: "Get in touch",
-      hidden: ({document}) => !isPhotosPressKitPage(document?._id?.replace(/^drafts\./, "")),
+      deprecated: {reason: "The contact section heading is always Get in touch."},
+      readOnly: true,
+      hidden: () => true,
     }),
 
     defineField({
       name: "pressKitContactLinkLabel",
-      title: "Contact link label",
+      title: "Contact link label (Deprecated)",
       type: "string",
-      initialValue: "Contact",
-      hidden: ({document}) => !isPhotosPressKitPage(document?._id?.replace(/^drafts\./, "")),
+      deprecated: {reason: "The contact link is always labelled Contact."},
+      readOnly: true,
+      hidden: () => true,
     }),
 
     defineField({
@@ -402,7 +427,7 @@ export default defineType({
           defineField({name: "time", title: "Time (optional)", type: "string"}),
           defineField({name: "description", title: "Description", type: "text", rows: 4, validation: (Rule) => Rule.required()}),
           defineField({name: "image", title: "Photo", type: "image", options: {hotspot: true}, fields: [defineField({name: "alt", title: "Alternative text", type: "string"})]}),
-          defineField({name: "linkUrl", title: "Link", type: "url", validation: (Rule) => Rule.uri({scheme: ["http", "https"]})}),
+          defineField({name: "linkUrl", title: "Link", type: "string", validation: (Rule) => Rule.custom((value) => !value || !!externalUrl(value) || "Enter a valid website address, such as google.com." )}),
           defineField({
             name: "expirationMode",
             title: "Expiration",
@@ -449,7 +474,7 @@ export default defineType({
           defineField({name: "description", title: "Description", type: "text", rows: 4, validation: (Rule) => Rule.required()}),
           defineField({name: "location", title: "Location (optional)", type: "string"}),
           defineField({name: "image", title: "Photo", type: "image", options: {hotspot: true}, fields: [defineField({name: "alt", title: "Alternative text", type: "string"})]}),
-          defineField({name: "linkUrl", title: "Link", type: "url", validation: (Rule) => Rule.uri({scheme: ["http", "https"]})}),
+          defineField({name: "linkUrl", title: "Link", type: "string", validation: (Rule) => Rule.custom((value) => !value || !!externalUrl(value) || "Enter a valid website address, such as google.com." )}),
           defineField({
             name: "expirationMode",
             title: "Expiration",
@@ -532,7 +557,7 @@ export default defineType({
     defineField({
       name: "featuredIn",
       title: "Featured In",
-      description: "Used on the homepage to display publication or organization logos.",
+      description: "The homepage always shows exactly three logos. Replace an item immediately after removing one.",
       type: "array",
       hidden: ({document}) => isNotHomePage(document?._id?.replace(/^drafts\./, "")),
       of: [defineArrayMember({
@@ -540,11 +565,13 @@ export default defineType({
         fields: [
           defineField({name: "name", title: "Name", type: "string", validation: (Rule) => Rule.required()}),
           defineField({name: "image", title: "Logo", type: "image", options: {hotspot: true}, fields: [defineField({name: "alt", title: "Alternative text", type: "string"})]}),
-          defineField({name: "url", title: "Link", type: "url", validation: (Rule) => Rule.uri({scheme: ["http", "https"]})}),
+          defineField({name: "url", title: "Link", type: "string", validation: (Rule) => Rule.custom((value) => !value || !!externalUrl(value) || "Enter a valid website address, such as google.com.")}),
         ],
         preview: {select: {title: "name", media: "image"}},
       })],
-      validation: (Rule) => Rule.max(6),
+      validation: (Rule) => Rule
+        .min(3).error("Featured In needs exactly three items. Add a replacement before publishing.")
+        .max(3).error("Featured In can only contain three items."),
     }),
 
     defineField({
@@ -566,10 +593,11 @@ export default defineType({
 
     defineField({
       name: "trioAboutLabel",
-      title: "About section label",
+      title: "About section label (Deprecated)",
       type: "string",
-      initialValue: "The Trio",
-      hidden: ({document}) => isNotLionsGateTrioPage(document?._id?.replace(/^drafts\./, "")),
+      deprecated: {reason: "The section is always labelled The Trio."},
+      readOnly: true,
+      hidden: () => true,
     }),
 
     defineField({
@@ -591,10 +619,11 @@ export default defineType({
 
     defineField({
       name: "trioNewsLabel",
-      title: "News section label",
+      title: "News section label (Deprecated)",
       type: "string",
-      initialValue: "News",
-      hidden: ({document}) => isNotLionsGateTrioPage(document?._id?.replace(/^drafts\./, "")),
+      deprecated: {reason: "The section is always labelled News."},
+      readOnly: true,
+      hidden: () => true,
     }),
 
     defineField({
@@ -607,10 +636,10 @@ export default defineType({
         type: "object",
         fields: [
           defineField({name: "title", title: "Title", type: "string", validation: (Rule) => Rule.required()}),
+          defineField({name: "linkUrl", title: "Link URL", description: "When provided, the title links to this URL.", type: "string", validation: (Rule) => Rule.custom((value) => !value || !!externalUrl(value) || "Enter a valid website address, such as google.com.")}),
           defineField({name: "description", title: "Description", type: "text", rows: 5}),
           defineField({name: "image", title: "Image", type: "image", options: {hotspot: true}, fields: [defineField({name: "alt", title: "Alternative text", type: "string"})]}),
-          defineField({name: "linkLabel", title: "Link label", type: "string", initialValue: "Learn more"}),
-          defineField({name: "linkUrl", title: "Link URL", type: "url", validation: (Rule) => Rule.uri({scheme: ["http", "https"]})}),
+          defineField({name: "linkLabel", title: "Link label (Deprecated)", type: "string", deprecated: {reason: "News links are now applied directly to the title."}, readOnly: true, hidden: () => true}),
         ],
         preview: {select: {title: "title", subtitle: "description", media: "image"}},
       })],
@@ -653,7 +682,8 @@ export default defineType({
           defineField({name: "location", title: "Location", type: "string"}),
           defineField({name: "description", title: "Description", type: "text", rows: 4}),
           defineField({name: "image", title: "Image", type: "image", options: {hotspot: true}, fields: [defineField({name: "alt", title: "Alternative text", type: "string"})]}),
-          defineField({name: "url", title: "Event URL", type: "url", validation: (Rule) => Rule.uri({scheme: ["http", "https"]})}),
+          defineField({name: "imagePosition", title: "Image focal point", description: "Optional image position for the card crop. Enter one of: • left top • center top • right top • left center • center • right center • left bottom • center bottom • right bottom", type: "string"}),
+          defineField({name: "url", title: "Event URL", type: "string", validation: (Rule) => Rule.custom((value) => !value || !!externalUrl(value) || "Enter a valid website address, such as google.com.")}),
         ],
         preview: {select: {title: "title", subtitle: "date"}},
       })],
@@ -661,60 +691,57 @@ export default defineType({
     }),
 
     defineField({
-      name: "trioWebsiteUrl",
-      title: "Lions Gate Trio Website URL",
-      type: "url",
-      initialValue: "https://lionsgatetrio.org/",
-      validation: (Rule) => Rule.uri({scheme: ["http", "https"]}),
-      hidden: ({document}) => isNotLionsGateTrioPage(document?._id?.replace(/^drafts\./, "")),
-    }),
-
-    defineField({
       name: "trioListenLabel",
-      title: "Listen section label",
+      title: "Listen section label (Deprecated)",
       type: "string",
-      initialValue: "Listen",
-      hidden: ({document}) => isNotLionsGateTrioPage(document?._id?.replace(/^drafts\./, "")),
+      deprecated: {reason: "The section is always labelled Listen."},
+      readOnly: true,
+      hidden: () => true,
     }),
 
     defineField({
       name: "trioListenHeading",
-      title: "Listen section heading",
+      title: "Listen section heading (Deprecated)",
       type: "string",
-      initialValue: "Selected recordings",
-      hidden: ({document}) => isNotLionsGateTrioPage(document?._id?.replace(/^drafts\./, "")),
+      deprecated: {reason: "The section heading is always Selected recordings."},
+      readOnly: true,
+      hidden: () => true,
     }),
 
     defineField({
       name: "trioListenLinkLabel",
-      title: "Listen section link label",
+      title: "Listen section link label (Deprecated)",
       type: "string",
-      initialValue: "Full discography",
-      hidden: ({document}) => isNotLionsGateTrioPage(document?._id?.replace(/^drafts\./, "")),
+      deprecated: {reason: "The section link is always labelled Full discography."},
+      readOnly: true,
+      hidden: () => true,
     }),
 
     defineField({
       name: "trioEventsLabel",
-      title: "Performances section label",
+      title: "Performances section label (Deprecated)",
       type: "string",
-      initialValue: "On stage",
-      hidden: ({document}) => isNotLionsGateTrioPage(document?._id?.replace(/^drafts\./, "")),
+      deprecated: {reason: "The section is always labelled On stage."},
+      readOnly: true,
+      hidden: () => true,
     }),
 
     defineField({
       name: "trioEventsHeading",
-      title: "Performances section heading",
+      title: "Performances section heading (Deprecated)",
       type: "string",
-      initialValue: "Upcoming performances",
-      hidden: ({document}) => isNotLionsGateTrioPage(document?._id?.replace(/^drafts\./, "")),
+      deprecated: {reason: "The section heading is always Upcoming performances."},
+      readOnly: true,
+      hidden: () => true,
     }),
 
     defineField({
       name: "trioEventsLinkLabel",
-      title: "Performances section link label",
+      title: "Performances section link label (Deprecated)",
       type: "string",
-      initialValue: "Full calendar",
-      hidden: ({document}) => isNotLionsGateTrioPage(document?._id?.replace(/^drafts\./, "")),
+      deprecated: {reason: "The section link is always labelled Full calendar."},
+      readOnly: true,
+      hidden: () => true,
     }),
 
     defineField({
@@ -727,11 +754,21 @@ export default defineType({
     }),
 
     defineField({
-      name: "trioCtaLinkLabel",
-      title: "Bottom callout link label",
+      name: "trioWebsiteUrl",
+      title: "Lions Gate Trio Website URL",
       type: "string",
-      initialValue: "Visit LionsGateTrio.org",
+      initialValue: "https://lionsgatetrio.org/",
+      validation: (Rule) => Rule.custom((value) => !value || !!externalUrl(value) || "Enter a valid website address, such as google.com."),
       hidden: ({document}) => isNotLionsGateTrioPage(document?._id?.replace(/^drafts\./, "")),
+    }),
+
+    defineField({
+      name: "trioCtaLinkLabel",
+      title: "Bottom callout link label (Deprecated)",
+      type: "string",
+      deprecated: {reason: "The bottom callout automatically uses the Lions Gate Trio Website URL."},
+      readOnly: true,
+      hidden: () => true,
     }),
 
     defineField({

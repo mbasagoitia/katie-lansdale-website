@@ -25,7 +25,10 @@ export default async function PhotosPressKitPage() {
     label: photo.label || "Press photo",
   }] : []) || fallbackPhotos
   const longBio = toParagraphs(page?.pressKitLongBio?.length ? page.pressKitLongBio : pressKitLongBio)
-  const selectedReviews = page?.selectedReviews?.length === 3 ? page.selectedReviews : topReviews
+  const orderedSelectedReviews = page?.selectedReviewKeys?.length === 3
+    ? page.selectedReviewKeys.flatMap((key) => page.selectedReviews?.filter((review) => review._key === key) || [])
+    : page?.selectedReviews || []
+  const selectedReviews = orderedSelectedReviews.length === 3 ? orderedSelectedReviews : topReviews
   return <main className={styles.page}>
     <header className={styles.header}>
       <h1>{page?.title || "Photos & Press Kit"}</h1>
@@ -65,10 +68,10 @@ export default async function PhotosPressKitPage() {
     </section>
 
     <section className={styles.resources} aria-label="Press kit contact information">
-      <p className={styles.label}>{page?.pressKitContactLabel || "For presenters & media"}</p>
+      <p className={styles.label}>For presenters & media</p>
       <div className={styles.resourceHeading}>
-        <h2>{page?.pressKitContactHeading || "Get in touch"}</h2>
-        <Link href="/contact">{page?.pressKitContactLinkLabel || "Contact"} <span aria-hidden="true">→</span></Link>
+        <h2>Get in touch</h2>
+        <Link href="/contact">Contact <span aria-hidden="true">→</span></Link>
       </div>
       <p className={styles.resourceCopy}>{page?.pressKitContactDescription || "For booking, interview requests, additional materials, or permission to use press images, please get in touch."}</p>
     </section>
