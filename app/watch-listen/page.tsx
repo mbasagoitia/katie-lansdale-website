@@ -3,7 +3,6 @@ import Image from "next/image"
 import Link from "next/link"
 import type {SanityImageSource} from "@sanity/image-url"
 import AddToCartButton from "@/components/music/AddToCartButton"
-import CartPanel from "@/components/music/CartPanel"
 import {RichTextContent} from "@/components/cms/PageContent"
 import {getPageById, getPageMetadata} from "@/sanity/data/pages"
 import {getProducts} from "@/sanity/data/products"
@@ -27,13 +26,12 @@ export default async function WatchListen() {
   return <div className={styles.page}>
     <header className={styles.intro}>
       <h1>{page?.title || "Watch / Listen"}</h1>
-      <CartPanel />
     </header>
 
     {page?.content?.length ? <div className={styles.cmsContent}><RichTextContent content={page.content} /></div> : null}
 
     <section className={styles.section}>
-      {albums.length ? <div className={styles.albumFeatures}>{albums.map((product) => <AlbumFeature key={product._id} product={product} />)}</div> : <p className={styles.empty}>An album will appear here when it is available for purchase.</p>}
+      {albums.length ? <div className={styles.albumFeatures}>{albums.map((product) => <AlbumFeature key={product._id} product={product} products={products} />)}</div> : <p className={styles.empty}>An album will appear here when it is available for purchase.</p>}
     </section>
 
     <section className={styles.section}>
@@ -65,7 +63,7 @@ function SectionHeading({title}: {title: string}) {
   </div>
 }
 
-function AlbumFeature({product}: {product: Product}) {
+function AlbumFeature({product, products}: {product: Product; products: Product[]}) {
   const imageUrl = coverUrl(product, 1100, true)
   const albumHref = `/watch-listen/${product.slug.current}`
 
@@ -80,7 +78,7 @@ function AlbumFeature({product}: {product: Product}) {
       {product.shortDescription && <p className={styles.description}>{product.shortDescription}</p>}
       <p className={styles.trackCount}>{product.recordings.length} {product.recordings.length === 1 ? "recording" : "recordings"}</p>
       <Link href={albumHref} className={styles.albumDetailsLink}>View tracks &amp; previews <span aria-hidden="true">→</span></Link>
-      <PurchaseAction product={product} />
+      <PurchaseAction product={product} replaceIds={products.filter((item) => item._id !== product._id && item.recordings.some((recording) => product.recordings.some((track) => track._id === recording._id))).map((item) => item._id)} />
     </div>
   </article>
 }
@@ -123,10 +121,10 @@ function Cover({product, imageUrl, sizes, fullArt = false}: {product: Product; i
   </div>
 }
 
-function PurchaseAction({product, compact = false}: {product: Product; compact?: boolean}) {
+function PurchaseAction({product, compact = false, replaceIds = []}: {product: Product; compact?: boolean; replaceIds?: string[]}) {
   return <div className={`${styles.purchaseAction} ${compact ? styles.purchaseActionCompact : ""}`}>
     <div><strong>${product.price.toFixed(2)}</strong><span>{deliveryLabel()}</span></div>
-    <AddToCartButton product={{id: product._id, title: product.title, price: product.price}} />
+    <AddToCartButton product={{id: product._id, title: product.title, price: product.price, mediaTypes: [...new Set(product.recordings.map((recording) => recording.mediaType))]}} replaceIds={replaceIds} />
   </div>
 }
 

@@ -1,0 +1,6 @@
+.pieceAction { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.pieceAction > span { color: #9d5e28; font-family: var(--font-cormorant), serif; font-size: 1.5rem; }
+.pieceAction small { display: block; color: #7b583d; font-family: var(--font-inter), sans-serif; font-size: .65rem; font-weight: 700; text-transform: uppercase; }
+.movement { display: flex; align-items: center; gap: 9px; color: #795333; font: 600 .78rem var(--font-inter), sans-serif; cursor: pointer; }
+.movement input { width: 17px; height: 17px; accent-color: #7b4220; }
+.movement:has(input:disabled) { cursor: default; }

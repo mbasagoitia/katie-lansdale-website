@@ -1,5 +1,5 @@
 .page { max-width: 1240px; margin: 40px auto 110px; color: #5c3a21; }
-.backLink { display: inline-block; margin-bottom: 35px; color: #7b4220; font-family: var(--font-inter), sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .07em; text-decoration: none; text-transform: uppercase; }
+.backLink { display: inline-block; color: #7b4220; font-family: var(--font-inter), sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .07em; text-decoration: none; text-transform: uppercase; }
 .backLink:hover, .backLink:focus-visible { color: #9d5e28; text-decoration: underline; text-underline-offset: .3em; }
 .hero { display: grid; grid-template-columns: minmax(280px, 420px) minmax(0, 1fr); gap: clamp(34px, 6vw, 86px); align-items: center; }
 .cover { position: relative; aspect-ratio: 1; overflow: hidden; background: #f5eee6; box-shadow: 0 16px 34px rgba(92, 58, 33, .13); }
@@ -21,9 +21,10 @@
 .sectionHeading h2 { margin: 0; color: #a86c34; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; }
 .workGroup { padding: 35px 0 0; }
 .workHeader h3 { margin: 8px 0; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; }
+.workTitleRow { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 .workMeta { color: #7b583d; }
 .movements { margin-top: 12px; color: #a86c34; font-size: .9rem; font-style: italic; }
-.recordings { display: grid; gap: 0; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(166, 103, 49, .18); }
+.recordings { display: grid; gap: 0; margin: 28px 0 0; padding: 0; list-style: none; }
 .track { display: grid; grid-template-columns: minmax(210px, .9fr) minmax(260px, 1.1fr); gap: 32px; align-items: center; padding: 20px 0; border-bottom: 1px solid rgba(166, 103, 49, .18); }
 .trackInfo { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; }
 .track h4 { margin: 0 0 5px; font-size: 1.45rem; line-height: 1; }
@@ -43,3 +44,4 @@
   .tracks { margin-top: 68px; }
   .track { grid-template-columns: 1fr; gap: 15px; }
 }
+.shopNavigation { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 35px; }

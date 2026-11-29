@@ -1,11 +1,28 @@
+import Stripe from "stripe"
 import Link from "next/link"
+import ClearPurchasedCart from "./ClearPurchasedCart"
 import styles from "./page.module.css"
 
-export default function CheckoutSuccessPage() {
+export const dynamic = "force-dynamic"
+
+export default async function CheckoutSuccessPage({searchParams}: {searchParams: Promise<{session_id?: string}>}) {
+  const {session_id: sessionId} = await searchParams
+  let session: Stripe.Checkout.Session | null = null
+  if (sessionId && /^cs_test_[a-zA-Z0-9]+$/.test(sessionId) && process.env.STRIPE_SECRET_KEY?.startsWith("sk_test_")) {
+    try {
+      session = await new Stripe(process.env.STRIPE_SECRET_KEY).checkout.sessions.retrieve(sessionId)
+    } catch {
+      // Invalid sessions must not clear the cart or show a payment confirmation.
+    }
+  }
+  const paid = session?.payment_status === "paid"
+  const email = session?.customer_details?.email || session?.customer_email
+  const productIds = (session?.metadata?.product_ids || "").split(",").filter(Boolean)
   return <main className={styles.page}>
-    <p className={styles.eyebrow}>Test payment complete</p>
-    <h1>Thank you.</h1>
-    <p>Your Stripe test transaction was completed. If your purchase includes a digital product, its download link will be emailed to Marika Basagoitia shortly.</p>
+    {paid && sessionId && <ClearPurchasedCart sessionId={sessionId} productIds={productIds} />}
+    <p className={styles.eyebrow}>{paid ? "Payment complete" : "Payment status"}</p>
+    <h1>{paid ? "Thank you." : "Your payment is being confirmed."}</h1>
+    <p>{paid ? (email ? `A download link to your digital product(s) will be sent to ${email} shortly.` : "A download link to your digital product(s) will be sent to your email shortly.") : "If you completed checkout, please check your email for your purchase details. You can return to this page to check again."}</p>
     <Link href="/watch-listen">Return to Watch / Listen</Link>
   </main>
 }

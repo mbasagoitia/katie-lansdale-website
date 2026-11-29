@@ -2,7 +2,7 @@ export const CART_STORAGE_KEY = "katie-lansdale-cart"
 export const CART_UPDATED_EVENT = "katie-lansdale-cart-updated"
 export const EMPTY_CART: CartProduct[] = []
 
-export type CartProduct = {id: string; title: string; price: number}
+export type CartProduct = {id: string; title: string; price: number; mediaTypes?: Array<"audio" | "video">}
 
 let cachedValue: string | null | undefined
 let cachedCart: CartProduct[] = EMPTY_CART

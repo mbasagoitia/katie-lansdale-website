@@ -49,6 +49,7 @@
 .tileContent .purchaseActionCompact { grid-area: purchase; margin-top: 0; padding-top: 0; border-top: 0; }
 .purchaseActionCompact { margin-top: 18px; padding-top: 14px; }
 .purchaseActionCompact strong { font-size: 1.45rem; }
+.singleTile .purchaseActionCompact, .listItem .purchaseActionCompact { flex-direction: column; align-items: flex-start; gap: 10px; }
 .singleList { margin-top: 0; }
 .listItem { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.05fr) auto; align-items: center; gap: 30px; padding: 25px 0; border-bottom: 1px solid rgba(166, 103, 49, .25); }
 .listItem .description { margin-top: 11px; font-size: .94rem; }

@@ -1,23 +1,19 @@
 # Stripe test checkout setup
 
-The Watch / Listen cart creates Stripe Checkout Sessions using test keys only. Add these server-only variables to `.env.local` and to the hosting environment:
+The store currently accepts test payments only. Set `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, Supabase server credentials, and `ORDER_FROM_EMAIL` (or `CONTACT_FROM_EMAIL`) in the server environment. Checkout collects the customer's email. Use Stripe's test card `4242 4242 4242 4242` with a future expiration and any three-digit CVC.
 
-```bash
-STRIPE_SECRET_KEY=sk_test_...
-STRIPE_TEST_CUSTOMER_EMAIL=marika.basagoitia@gmail.com
-STRIPE_WEBHOOK_SECRET=whsec_...
-# Optional. Falls back to CONTACT_FROM_EMAIL when omitted.
-ORDER_FROM_EMAIL="Katie Lansdale Website <onboarding@resend.dev>"
+## Local testing
+
+Run the website and, in a second terminal, run:
+
+```sh
+stripe listen --forward-to localhost:3000/api/stripe/webhook --events checkout.session.completed,checkout.session.async_payment_succeeded
 ```
 
-Use a Stripe test-mode secret key. The checkout route rejects live keys (`sk_live_`) by design. Stripe Checkout prefills Marika’s email address and requests that its receipt be sent there. Complete test transactions with Stripe’s test card number `4242 4242 4242 4242`, any future expiration date, and any CVC.
+Set `STRIPE_WEBHOOK_SECRET` in `.env.local` to the signing secret printed by that listener, and restart the website if necessary. The listener must stay running while testing. Stripe CLI's local secret differs from a hosted endpoint's secret; never commit either secret.
 
-## Digital-download delivery
+## Hosted webhook
 
-The site verifies a successful payment via Stripe webhook events, then sends a Resend email to Marika containing secure, one-time-style Supabase links for each digital recording purchased. Links expire after seven days. Physical-CD-only products do not include a download link.
+Configure an HTTPS endpoint at `/api/stripe/webhook` in the appropriate Stripe account and mode for `checkout.session.completed` and `checkout.session.async_payment_succeeded`, and set that endpoint's own signing secret in the hosting environment. Stripe sends events directly to the hosted site; the local CLI listener is not involved. Monitor delivery failures in Stripe and email delivery in Resend. Stripe retries failed webhook deliveries, but monitoring and recovery remain necessary.
 
-In Stripe **test mode**, add an endpoint at `https://YOUR-DOMAIN/api/stripe/webhook`, subscribe it to `checkout.session.completed` and `checkout.session.async_payment_succeeded`, and copy its signing secret into `STRIPE_WEBHOOK_SECRET`. The webhook endpoint must be configured in the same hosting environment as the test key and Resend credentials.
-
-The `receipt_email` passed to Stripe marks the address for a receipt but does not itself guarantee a message; turn on **Customer emails → Successful payments** in the Stripe Dashboard if you also want Stripe-branded receipts. The download email is sent independently through Resend.
-
-Before accepting real payments, replace the test-only guards with a reviewed live-payment setup and use a durable fulfillment record for production-scale retry and duplicate protection.
+The webhook sends separate purchase-confirmation and download emails. Order identifiers are stored in Checkout Session metadata. Download links expire after seven days. Before accepting real payments, the test-only guards must be reviewed and replaced, live credentials and webhook configured, and durable order and fulfillment records and duplicate prevention implemented and tested.

@@ -5,8 +5,6 @@ import {getProductsByIds} from "@/sanity/data/products"
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
-const TEST_CUSTOMER_EMAIL = "marika.basagoitia@gmail.com"
-
 type CheckoutPayload = {productIds?: unknown}
 
 export async function POST(request: Request) {
@@ -25,17 +23,14 @@ export async function POST(request: Request) {
   if (!origin || !isHttpUrl(origin)) return NextResponse.json({message: "We could not determine the checkout return address."}, {status: 400})
 
   const stripe = new Stripe(secretKey)
-  const customerEmail = process.env.STRIPE_TEST_CUSTOMER_EMAIL || TEST_CUSTOMER_EMAIL
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
-    customer_email: customerEmail,
-    payment_intent_data: {receipt_email: customerEmail},
     line_items: products.map((product) => ({
       quantity: 1,
       price_data: {
         currency: "usd",
         unit_amount: Math.round(product.price * 100),
-        product_data: {name: product.title, description: product.shortDescription},
+        product_data: {name: product.title, ...(product.shortDescription?.trim() ? {description: product.shortDescription.trim()} : {})},
       },
     })),
     metadata: {product_ids: productIds.join(",")},

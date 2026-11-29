@@ -4,6 +4,7 @@ import Link from "next/link"
 import {notFound} from "next/navigation"
 import type {SanityImageSource} from "@sanity/image-url"
 import AddToCartButton from "@/components/music/AddToCartButton"
+import {MovementCheckbox, PieceButton} from "@/components/music/PieceSelection"
 import {getProductBySlug, getProducts} from "@/sanity/data/products"
 import {urlFor} from "@/sanity/lib/image"
 import type {Product} from "@/types/product"
@@ -41,9 +42,15 @@ export default async function AlbumPage({params}: PageProps) {
   const workProducts = new Map(products
     .filter((candidate) => candidate.productKind === "work" && candidate.work?._id)
     .map((candidate) => [candidate.work!._id, candidate]))
+  const choices = products.map((item) => ({id: item._id, title: item.title, price: item.price, mediaTypes: [...new Set(item.recordings.map((recording) => recording.mediaType))], recordingIds: item.recordings.map((recording) => recording._id)}))
+  const albumChoices = choices.filter((item) => products.some((candidate) => candidate._id === item.id && candidate.productKind === "album"))
+  const albumRecordingIds = new Set(product.recordings.map((recording) => recording._id))
+  const replaceIds = choices.filter((item) => item.id !== product._id && item.recordingIds.some((id) => albumRecordingIds.has(id))).map((item) => item.id)
 
   return <main className={styles.page}>
-    <Link href="/watch-listen" className={styles.backLink}>← Back to Watch / Listen</Link>
+    <div className={styles.shopNavigation}>
+      <Link href="/watch-listen" className={styles.backLink}>← Back to Watch / Listen</Link>
+    </div>
 
     <section className={styles.hero}>
       <div className={styles.cover}>
@@ -57,7 +64,7 @@ export default async function AlbumPage({params}: PageProps) {
         <p className={styles.meta}>{releaseMeta(product)}</p>
         {product.shortDescription && <p className={styles.description}>{product.shortDescription}</p>}
         <p className={styles.trackCount}>{product.recordings.length} {product.recordings.length === 1 ? "recording" : "recordings"}</p>
-        <PurchaseAction product={product} />
+        <PurchaseAction product={product} replaceIds={replaceIds} />
       </div>
     </section>
 
@@ -68,10 +75,9 @@ export default async function AlbumPage({params}: PageProps) {
       {workGroups.map(({key, work, recordings}) => <article className={styles.workGroup} key={key}>
         <header className={styles.workHeader}>
           {work?.composer?.name && <p className={styles.composer}>{work.composer.name}</p>}
-          <h3>{work?.title || "Recording"}</h3>
+          <div className={styles.workTitleRow}><h3>{work?.title || "Recording"}</h3><PieceButton piece={choices.find((item) => item.id === workProducts.get(work?._id || "")?._id)} movementChoices={recordings.flatMap((recording) => choices.filter((item) => item.id === trackProducts.get(recording._id)?._id))} albumChoices={albumChoices} /></div>
           {work && <p className={styles.workMeta}>{[work.subtitle, work.catalogNumber, work.arrangedBy ? `Arr. ${work.arrangedBy}` : undefined].filter(Boolean).join(" · ")}</p>}
           {work?.movements?.length ? <p className={styles.movements}>{work.movements.map((movement) => `${movement.number ? `${movement.number}. ` : ""}${movement.title || "Untitled movement"}`).join(" · ")}</p> : null}
-          {work?._id && workProducts.get(work._id) && <PurchaseAction product={workProducts.get(work._id)!} compact buttonLabel="Add complete piece" />}
         </header>
         <ol className={styles.recordings}>
           {recordings.map((recording, index) => <li className={styles.track} key={recording._id}>
@@ -84,7 +90,7 @@ export default async function AlbumPage({params}: PageProps) {
             </div>
             <div className={styles.trackPurchase}>
               <Preview recording={recording} />
-              {trackProducts.get(recording._id) && <PurchaseAction product={trackProducts.get(recording._id)!} compact />}
+              {trackProducts.get(recording._id) && <MovementCheckbox movement={choices.find((item) => item.id === trackProducts.get(recording._id)?._id)!} piece={choices.find((item) => item.id === workProducts.get(work?._id || "")?._id)} movementChoices={recordings.flatMap((item) => choices.filter((choice) => choice.id === trackProducts.get(item._id)?._id))} albumChoices={albumChoices} />}
             </div>
           </li>)}
         </ol>
@@ -123,10 +129,10 @@ function Preview({recording}: {recording: Recording}) {
   </div>
 }
 
-function PurchaseAction({product, compact = false, buttonLabel}: {product: Product; compact?: boolean; buttonLabel?: string}) {
-  return <div className={`${styles.purchaseAction} ${compact ? styles.purchaseActionCompact : ""}`}>
+function PurchaseAction({product, replaceIds = []}: {product: Product; replaceIds?: string[]}) {
+  return <div className={styles.purchaseAction}>
     <div><strong>${product.price.toFixed(2)}</strong><span>{deliveryLabel()}</span></div>
-    <AddToCartButton product={{id: product._id, title: product.title, price: product.price}} label={buttonLabel} />
+    <AddToCartButton product={{id: product._id, title: product.title, price: product.price, mediaTypes: [...new Set(product.recordings.map((recording) => recording.mediaType))]}} replaceIds={replaceIds} />
   </div>
 }
 

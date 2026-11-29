@@ -5,6 +5,7 @@ import styles from "./layout.module.css";
 import Banner from "@/components/ui/banner/banner";
 import Navigation from "@/components/ui/navigation/navigation";
 import Footer from "@/components/ui/footer/footer";
+import CartPanel from "@/components/music/CartPanel";
 import PageTransition, { TransitionOverlay } from "@/components/ui/page-transition/PageTransition";
 import { getNavigationLabels, getSiteSettings } from "@/sanity/data/pages";
 import {urlFor} from "@/sanity/lib/image";
@@ -39,6 +40,7 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${cormorant.variable} ${roboto.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <CartPanel products={[]} />
         <Banner />
         <PageTransition>
           <div className={styles.pageWrapper} style={{backgroundImage: `url("${backgroundImageUrl}")`}}>
