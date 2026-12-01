@@ -13,6 +13,11 @@
 .presentationList { border-top: 1px solid #dfcdbc; }
 .presentation { display: grid; grid-template-columns: minmax(170px, .36fr) minmax(0, 1fr); gap: 28px; padding: 31px 0 34px; border-bottom: 1px solid #dfcdbc; }
 .presentation .meta, .honor .meta { margin-bottom: 17px; }
+.entryWithPhotos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 280px); gap: 28px; align-items: start; }
+.entryPhotos { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.entryPhotos figure { margin: 0; }
+.entryPhotos img { display: block; width: 100%; height: auto; }
+.entryPhotos figcaption { margin-top: 8px; color: #79583e; font-family: var(--font-inter), sans-serif; font-size: .78rem; line-height: 1.5; }
 .honorGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .honor { padding: 32px; border: 1px solid #dfcdbc; background: rgba(255, 250, 245, .45); }
 
@@ -24,6 +29,9 @@
   .presentation { grid-template-columns: 1fr; gap: 13px; padding: 28px 0 30px; }
   .honorGrid { grid-template-columns: 1fr; gap: 27px; }
   .honor { padding: 27px 24px; }
+  .entryWithPhotos { grid-template-columns: 1fr; gap: 20px; }
+  .entryPhotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .entryPhotos.singlePhoto { grid-template-columns: minmax(0, 430px); }
 }
 
 @media (min-width: 701px) {

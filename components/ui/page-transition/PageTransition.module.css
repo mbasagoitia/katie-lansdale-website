@@ -1,5 +1,6 @@
 .transitionContainer {
     position: relative;
+    isolation: isolate;
     width: 100%;
     margin-top: 50px;
     flex: 1;

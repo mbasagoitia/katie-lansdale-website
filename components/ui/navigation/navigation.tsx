@@ -97,7 +97,7 @@ export default function Navigation({siteTitle = "Katie Lansdale", tagline = "Vio
                                     {label("page-reviews", "Reviews")}
                                 </Link>
                                 <Link href="/publications" onClick={closeMenu}>
-                                    {label("page-publications", "Publications & Presentations")}
+                                    {label("page-publications", "Presentations and Publications")}
                                 </Link>
                             </div>
                         </div>

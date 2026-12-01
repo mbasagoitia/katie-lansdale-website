@@ -102,6 +102,7 @@ export type PublicationEntry = {
   subtitle?: string
   collaborators?: string
   description?: string
+  images?: Array<SanityImage & {_key: string; caption?: string}>
 }
 
 export type PresentationEntry = {
@@ -110,6 +111,7 @@ export type PresentationEntry = {
   event?: string
   date?: string
   description?: string
+  images?: Array<SanityImage & {_key: string; caption?: string}>
 }
 
 export type HonorEntry = {

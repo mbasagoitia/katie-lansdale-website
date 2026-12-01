@@ -5,7 +5,7 @@ export const sitePages = [
   {id: "page-watch-listen", title: "Watch / Listen", path: "/watch-listen"},
   {id: "page-photos-press-kit", title: "Photos & Press Kit", path: "/photos-press-kit"},
   {id: "page-reviews", title: "Reviews", path: "/reviews"},
-  {id: "page-publications", title: "Publications & Presentations", path: "/publications"},
+  {id: "page-publications", title: "Presentations and Publications", path: "/publications"},
   {id: "page-news-and-events", title: "News & Events", path: "/news-and-events"},
   {id: "page-projects-and-affiliations", title: "Projects & Affiliations", path: "/projects-and-affiliations"},
   {id: "page-donations", title: "Donations", path: "/donations"},
