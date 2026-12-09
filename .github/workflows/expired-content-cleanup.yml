@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "17 9 * * *"
   workflow_dispatch:
+    inputs:
+      apply:
+        description: "Remove eligible items (leave unchecked for a dry run)"
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -15,8 +20,14 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - run: node scripts/cleanup-expired-listings.mjs --apply
+      - run: |
+          if [ "$APPLY_CLEANUP" = "true" ]; then
+            node scripts/cleanup-expired-listings.mjs --apply
+          else
+            node scripts/cleanup-expired-listings.mjs
+          fi
         env:
+          APPLY_CLEANUP: ${{ github.event_name == 'schedule' || inputs.apply }}
           NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}
           NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET }}
           SANITY_API_WRITE_TOKEN: ${{ secrets.SANITY_API_WRITE_TOKEN }}
