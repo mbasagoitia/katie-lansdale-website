@@ -14,9 +14,9 @@ export interface Product {
   productKind: "album" | "work" | "recording" | "bundle";
 
   /** Legacy single delivery option retained for older products. */
-  type?: "digitalDownload" | "physicalCD";
+  type?: "digitalDownload";
 
-  deliveryTypes?: Array<"digitalDownload" | "physicalCD">;
+  deliveryTypes?: Array<"digitalDownload">;
 
   availableForPurchase: boolean;
 
@@ -39,6 +39,11 @@ export interface Product {
     composer?: {
       name?: string;
     };
+    movements?: {
+      _key?: string;
+      number?: number;
+      title?: string;
+    }[];
   };
 
   recordings: {
@@ -47,9 +52,28 @@ export interface Product {
     artist?: string;
     yearReleased?: number;
     duration?: string;
+    movementNumber?: number;
     mediaType: "audio" | "video";
     previewAudio?: string;
+    fullAudio?: string;
     previewVideo?: string;
+    fullVideo?: string;
+    previewPoster?: string;
     coverArt?: unknown;
+    work?: {
+      _id: string;
+      title: string;
+      subtitle?: string;
+      catalogNumber?: string;
+      arrangedBy?: string;
+      composer?: {
+        name?: string;
+      };
+      movements?: {
+        _key?: string;
+        number?: number;
+        title?: string;
+      }[];
+    };
   }[];
 }

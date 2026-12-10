@@ -11,7 +11,7 @@ export default defineType({
     name: "name",
     title: "Name",
     type: "string",
-    validation: Rule => Rule.required()
+    validation: Rule => Rule.required().custom((value) => !value || value.includes(",") ? true : "Enter the composer name as Last, First.")
   }),
 
   defineField({

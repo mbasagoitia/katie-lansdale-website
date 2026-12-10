@@ -6,20 +6,50 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "migrate:site-pages": "node --env-file=.env.local migration/scripts/seed-site-pages.mjs",
+    "migrate:home-gallery": "node --env-file=.env.local migration/scripts/seed-site-pages.mjs --refresh-home-gallery",
+    "migrate:about-biography": "node --env-file=.env.local migration/scripts/migrate-about-biography.mjs",
+    "validate:site-pages": "node --env-file=.env.local migration/scripts/validate-site-pages.mjs",
+    "migrate:cms-defaults": "node --env-file=.env.local migration/scripts/apply-cms-defaults.mjs",
+    "migrate:page-editor-controls": "node --env-file=.env.local migration/scripts/update-page-editor-controls.mjs",
+    "migrate:trio-and-reviews": "node --env-file=.env.local migration/scripts/migrate-trio-and-reviews.mjs",
+    "migrate:lions-gate-trio-content": "node --env-file=.env.local migration/scripts/seed-lions-gate-trio-content.mjs",
+    "migrate:lions-gate-recording-assets": "node --env-file=.env.local migration/scripts/migrate-lions-gate-recording-assets.mjs",
+    "migrate:news-events-order": "node --env-file=.env.local migration/scripts/seed-news-events-order.mjs",
+    "migrate:inline-news-events": "node --env-file=.env.local migration/scripts/migrate-inline-news-events.mjs",
+    "migrate:inline-reviews": "node --env-file=.env.local migration/scripts/migrate-inline-reviews.mjs",
+    "migrate:news-event-date-fields": "node --env-file=.env.local migration/scripts/migrate-news-event-date-fields.mjs",
+    "migrate:project-images-and-contact": "node --env-file=.env.local migration/scripts/migrate-project-images-and-contact.mjs",
+    "migrate:page-excerpts": "node --env-file=.env.local migration/scripts/apply-page-excerpts.mjs",
+    "migrate:page-seo": "node --env-file=.env.local migration/scripts/apply-page-seo.mjs",
+    "migrate:contact-page": "node --env-file=.env.local migration/scripts/apply-contact-page-defaults.mjs",
+    "migrate:photos-press-kit": "node --env-file=.env.local migration/scripts/seed-photos-press-kit.mjs",
+    "generate:previews": "node scripts/generate-previews.mjs",
+    "publish:generated-previews": "node --env-file=.env.local migration/scripts/publish-generated-previews.mjs",
+    "postinstall": "node scripts/copy-preview-engine.mjs"
   },
   "dependencies": {
+    "@ffmpeg/core": "^0.12.10",
+    "@ffmpeg/ffmpeg": "^0.12.15",
     "@portabletext/react": "^8.0.1",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^5.31.1",
     "@supabase/supabase-js": "^2.116.0",
-    "next": "16.2.10",
+    "@types/pdfkit": "^0.17.7",
+    "@types/qrcode": "^1.5.6",
+    "next": "16.5.1",
     "next-sanity": "^13.2.1",
+    "pdfkit": "^0.20.2",
+    "qrcode": "^1.5.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-icons": "^5.7.0",
     "sanity": "^5.31.1",
-    "styled-components": "^6.4.4"
+    "sanity-plugin-media": "^6.6.3",
+    "stripe": "^23.1.0",
+    "styled-components": "^6.4.4",
+    "tus-js-client": "^4.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -27,8 +57,22 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.10",
+    "eslint-config-next": "16.5.1",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@sanity/runtime-cli": {
+      "adm-zip": "0.6.1"
+    },
+    "@vercel/frameworks": {
+      "js-yaml": "3.15.3"
+    },
+    "@sanity/cli": {
+      "tar": "8.1.6"
+    },
+    "@sanity/export": {
+      "tar": "8.1.6"
+    }
   }
 }

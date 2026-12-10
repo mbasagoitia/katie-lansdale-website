@@ -1,4 +1,5 @@
 .nav {
+    position: relative;
     font-family: var(--font-cormorant);
     font-size: 1.2rem;
     width: 100%;
@@ -6,6 +7,34 @@
     z-index: 10;
     transition: height .35s cubic-bezier(.19, 1, .22, 1);
 }
+
+body:has([data-home-redesign]) .nav, body:has([data-about-redesign]) .nav, body:has([data-trio-redesign]) .nav { background: #f5f1eb; padding: 0 clamp(24px, 4vw, 60px); box-sizing: border-box; }
+body:has([data-home-redesign]) .logo h1, body:has([data-about-redesign]) .logo h1, body:has([data-trio-redesign]) .logo h1 { color: #292724; }
+body:has([data-home-redesign]) .logo span, body:has([data-about-redesign]) .logo span, body:has([data-trio-redesign]) .logo span { color: #61584e; }
+body:has([data-listen-redesign]) .nav { background: #f5f1eb; padding: 0 clamp(24px, 4vw, 60px); box-sizing: border-box; }
+body:has([data-listen-redesign]) .logo h1 { color: #292724; }
+body:has([data-listen-redesign]) .logo span { color: #61584e; }
+body:has([data-press-redesign]) .nav { background: #f5f1eb; padding: 0 clamp(24px, 4vw, 60px); box-sizing: border-box; }
+body:has([data-press-redesign]) .logo h1 { color: #292724; }
+body:has([data-press-redesign]) .logo span { color: #61584e; }
+body:has([data-reviews-redesign]) .nav { background: #f5f1eb; padding: 0 clamp(24px, 4vw, 60px); box-sizing: border-box; }
+body:has([data-reviews-redesign]) .logo h1 { color: #292724; }
+body:has([data-reviews-redesign]) .logo span { color: #61584e; }
+body:has([data-publications-redesign]) .nav { background: #f5f1eb; padding: 0 clamp(24px, 4vw, 60px); box-sizing: border-box; }
+body:has([data-publications-redesign]) .logo h1 { color: #292724; }
+body:has([data-publications-redesign]) .logo span { color: #61584e; }
+body:has([data-news-redesign]) .nav { background: #f5f1eb; padding: 0 clamp(24px, 4vw, 60px); box-sizing: border-box; }
+body:has([data-news-redesign]) .logo h1 { color: #292724; }
+body:has([data-news-redesign]) .logo span { color: #61584e; }
+body:has([data-projects-redesign]) .nav { background: #f5f1eb; padding: 0 clamp(24px, 4vw, 60px); box-sizing: border-box; }
+body:has([data-projects-redesign]) .logo h1 { color: #292724; }
+body:has([data-projects-redesign]) .logo span { color: #61584e; }
+body:has([data-donations-redesign]) .nav { background: #f5f1eb; padding: 0 clamp(24px, 4vw, 60px); box-sizing: border-box; }
+body:has([data-donations-redesign]) .logo h1 { color: #292724; }
+body:has([data-donations-redesign]) .logo span { color: #61584e; }
+body:has([data-contact-redesign]) .nav { background: #f5f1eb; padding: 0 clamp(24px, 4vw, 60px); box-sizing: border-box; }
+body:has([data-contact-redesign]) .logo h1 { color: #292724; }
+body:has([data-contact-redesign]) .logo span { color: #61584e; }
 
 .navInner {
     width: 100%;
@@ -101,6 +130,8 @@
     transition: color .25s ease,.25s ease;
 }
 
+.mediaLabel { border: 0; background: transparent; cursor: default; font: inherit; text-align: left; }
+
 .topLink:hover {
     color: #a86541;
 }
@@ -111,7 +142,8 @@
     padding: 0 0 .75rem 1.25rem;
 }
 
-.submenu a {
+.submenu a,
+.submenuItem {
     display: block;
     padding: .45rem 0;
     color: rgba(92, 58, 33, 0.75);
@@ -119,6 +151,7 @@
     text-decoration: none;
     border: none;
     transition: color .25s ease;
+    cursor: pointer;
 }
 
 .submenu a:hover {
@@ -281,7 +314,8 @@
         z-index: 31;
     }
 
-    .submenu a {
+    .submenu a,
+    .submenuItem {
         display: block;
         position: relative;
         z-index: 32;
@@ -303,11 +337,21 @@
 
     }
 
-    .hasSubmenu:hover .submenu,
-    .hasSubmenu:focus-within .submenu {
+    .hasSubmenu.submenuOpen .submenu {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
         transform: translateY(0);
     }
+}
+
+/* Refined type and spacing retain the site's established typefaces. */
+.navInner { border-bottom: 1px solid #ded8d0; }
+.topLink { color: #36312c; }
+.topLink:focus-visible, .menuButton:focus-visible, .submenu a:focus-visible { outline: 2px solid #526c75; outline-offset: 4px; }
+.menuButton { color: #292724; }
+@media (min-width: 1450px) {
+    .navLinks { flex: 1; width: auto; margin-left: clamp(24px, 2.4vw, 42px); gap: clamp(16px, 1.8vw, 32px); }
+    .topLink { font-size: clamp(1.08rem, 1.15vw, 1.25rem); color: #36312c; }
+    .submenu::after { background: #f5f1eb; }
 }

@@ -30,7 +30,7 @@ export default defineType({
       name: "price",
       title: "Price (USD)",
       type: "number",
-      validation: (Rule) => Rule.min(0).required(),
+      validation: (Rule) => Rule.required().custom((value) => value === undefined || (Number.isFinite(value) && value >= 0.5 && Math.abs(value * 100 - Math.round(value * 100)) < 1e-8) || "Enter a price of at least $0.50, using no more than two decimal places."),
     }),
 
     defineField({
@@ -66,27 +66,20 @@ export default defineType({
       name: "type",
       title: "Product Type (Deprecated)",
       type: "string",
-      options: {
-        list: [
-          { title: "Digital Download", value: "digitalDownload" },
-          { title: "Physical CD", value: "physicalCD" },
-        ],
-      },
       readOnly: true,
-      hidden: ({value}) => value === undefined,
-      deprecated: {reason: "Use Delivery Options. This field is kept for existing products."},
+      hidden: true,
+      deprecated: {reason: "Use Delivery Options. This hidden field is kept for existing products."},
     }),
 
     defineField({
       name: "deliveryTypes",
       title: "Delivery Options",
-      description: "Select one or both delivery options.",
+      description: "Products are delivered as digital downloads.",
       type: "array",
       of: [{type: "string"}],
       options: {
         list: [
           {title: "Digital Download", value: "digitalDownload"},
-          {title: "Physical CD", value: "physicalCD"},
         ],
       },
       validation: (Rule) => Rule.required().min(1).unique(),
@@ -114,7 +107,7 @@ export default defineType({
       name: "work",
       title: "Work",
       description:
-        "Optional reference to the work associated with this product.",
+        "For a complete-piece product, select the work whose recordings this product includes.",
       type: "reference",
       to: [{ type: "work" }],
       hidden: ({ parent }) =>
@@ -169,7 +162,7 @@ export default defineType({
       const productType = (deliveryTypes?.length
         ? deliveryTypes
         : type ? [type] : ["digitalDownload"])
-        .map((deliveryType) => deliveryType === "physicalCD" ? "Physical CD" : "Digital Download")
+        .map(() => "Digital Download")
         .join(" + ");
 
       const kindLabel = {

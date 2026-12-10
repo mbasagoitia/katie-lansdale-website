@@ -1,16 +1,37 @@
 import { client } from "@/sanity/lib/client";
-import { allProductsQuery } from "@/sanity/queries/products";
+import { allProductsQuery, productBySlugQuery, productsByIdsForDeliveryQuery, productsByIdsQuery } from "@/sanity/queries/products";
 
 import { Product } from "@/types/product";
 
+type ProductRecording = Product["recordings"][number]
+type RawProduct = Omit<Product, "recordings"> & {recordings?: Array<ProductRecording | null>}
+
 export async function getProducts(): Promise<Product[]> {
-  return client.fetch<Product[]>(allProductsQuery);
+  const products = await client.fetch<RawProduct[]>(allProductsQuery)
+  return products.map(normalizeProduct)
 }
 
-// export async function getFeaturedProducts() {
-//   return client.fetch(featuredProductsQuery);
-// }
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  const product = await client.fetch<RawProduct | null>(productBySlugQuery, {slug})
+  return product ? normalizeProduct(product) : null
+}
 
-// export async function getProduct(slug: string) {
-//   return client.fetch(productBySlugQuery, { slug });
-// }
+export async function getProductsByIds(ids: string[]): Promise<Product[]> {
+  if (!ids.length) return []
+  const products = await client.withConfig({useCdn: false}).fetch<RawProduct[]>(productsByIdsQuery, {ids})
+  return products.map(normalizeProduct)
+}
+
+/** Used only after Stripe has verified a paid checkout session. */
+export async function getProductsByIdsForDelivery(ids: string[]): Promise<Product[]> {
+  if (!ids.length) return []
+  const products = await client.withConfig({useCdn: false}).fetch<RawProduct[]>(productsByIdsForDeliveryQuery, {ids})
+  return products.map(normalizeProduct)
+}
+
+function normalizeProduct(product: RawProduct): Product {
+  return {
+    ...product,
+    recordings: (product.recordings || []).filter((recording): recording is ProductRecording => Boolean(recording?._id)),
+  }
+}

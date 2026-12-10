@@ -1,7 +1,10 @@
 .pageWrapper {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   width: 100%;
   background-image: url("/images/art/rock-art.png");
+  background-color: #f7eee6;
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: fixed;
@@ -13,8 +16,35 @@
   box-sizing: border-box;
 }
 
+.studioShell {
+  width: 100%;
+  min-height: 100dvh;
+  background: #fff;
+  color: #202331;
+}
+
+/* On image-led pages, let the rock artwork introduce the site, then quietly
+   recede behind the lower, image-rich content. The content card remains above
+   this wash, so its own background and readability are unchanged. */
+.pageWrapper:has([data-quiet-background])::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(247, 238, 230, 0) 0%,
+    rgba(247, 238, 230, 0.18) 16%,
+    rgba(247, 238, 230, 0.84) 42%,
+    rgba(247, 238, 230, 0.99) 63%,
+    #f7eee6 82%
+  );
+}
+
 .contentCard {
   position: relative;
+  z-index: 1;
   overflow: hidden;
   width: 100%;
   max-width: 1280px;
@@ -28,6 +58,26 @@
   box-sizing: border-box;
 }
 
+/* The new canvas is limited to the homepage while the interior pages are reviewed. */
+.pageWrapper:has([data-home-redesign]), .pageWrapper:has([data-about-redesign]), .pageWrapper:has([data-trio-redesign]) { background: #f5f1eb !important; padding: 0; }
+.pageWrapper:has([data-home-redesign]) .contentCard, .pageWrapper:has([data-about-redesign]) .contentCard, .pageWrapper:has([data-trio-redesign]) .contentCard { max-width: none; min-height: 100vh; padding: 0; border-radius: 0; box-shadow: none; background: #f5f1eb; }
+.pageWrapper:has([data-listen-redesign]) { background: #f5f1eb !important; padding: 0; }
+.pageWrapper:has([data-listen-redesign]) .contentCard { max-width: none; min-height: 100vh; padding: 0; border-radius: 0; box-shadow: none; background: #f5f1eb; }
+.pageWrapper:has([data-press-redesign]) { background: #f5f1eb !important; padding: 0; }
+.pageWrapper:has([data-press-redesign]) .contentCard { max-width: none; min-height: 100vh; padding: 0; border-radius: 0; box-shadow: none; background: #f5f1eb; }
+.pageWrapper:has([data-reviews-redesign]) { background: #f5f1eb !important; padding: 0; }
+.pageWrapper:has([data-reviews-redesign]) .contentCard { max-width: none; min-height: 100vh; padding: 0; border-radius: 0; box-shadow: none; background: #f5f1eb; }
+.pageWrapper:has([data-publications-redesign]) { background: #f5f1eb !important; padding: 0; }
+.pageWrapper:has([data-publications-redesign]) .contentCard { max-width: none; min-height: 100vh; padding: 0; border-radius: 0; box-shadow: none; background: #f5f1eb; }
+.pageWrapper:has([data-news-redesign]) { background: #f5f1eb !important; padding: 0; }
+.pageWrapper:has([data-news-redesign]) .contentCard { max-width: none; min-height: 100vh; padding: 0; border-radius: 0; box-shadow: none; background: #f5f1eb; }
+.pageWrapper:has([data-projects-redesign]) { background: #f5f1eb !important; padding: 0; }
+.pageWrapper:has([data-projects-redesign]) .contentCard { max-width: none; min-height: 100vh; padding: 0; border-radius: 0; box-shadow: none; background: #f5f1eb; }
+.pageWrapper:has([data-donations-redesign]) { background: #f5f1eb !important; padding: 0; }
+.pageWrapper:has([data-donations-redesign]) .contentCard { max-width: none; min-height: 100vh; padding: 0; border-radius: 0; box-shadow: none; background: #f5f1eb; }
+.pageWrapper:has([data-contact-redesign]) { background: #f5f1eb !important; padding: 0; }
+.pageWrapper:has([data-contact-redesign]) .contentCard { max-width: none; min-height: 100vh; padding: 0; border-radius: 0; box-shadow: none; background: #f5f1eb; }
+
 @media (min-width: 576px) {
   .pageWrapper {
     padding: 40px 20px;
@@ -35,5 +85,11 @@
 
   .contentCard {
     padding: 40px 60px;
+  }
+}
+
+@media (max-width: 575px) {
+  .pageWrapper:has([data-quiet-background])::after {
+    display: none;
   }
 }

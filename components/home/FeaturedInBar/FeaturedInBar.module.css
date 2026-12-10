@@ -1,21 +1,21 @@
 .wrapper {
   width: 100%;
-  margin-top: 40px;
-  padding: 18px 0 24px;
+  margin-top: 0;
+  padding: 22px clamp(24px, 4vw, 60px);
   box-sizing: border-box;
 }
 
 .heading {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .heading span {
-  color: #6f5a49;
-  font-family: var(--font-cormorant), serif;
+  color: #292724;
+  font-family: var(--font-inter), sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.22em;
   font-weight: 500;
@@ -23,66 +23,48 @@
 }
 
 .line {
-  flex: 1;
-  max-width: none;
-  height: 1px;
-  background: rgba(193, 149, 84, 0.45);
+  display: none;
 }
 
 .logos {
   display: flex;
+  width: min(100%, 860px);
+  margin: 0 auto;
   justify-content: space-around;
   align-items: center;
   gap: 25px;
-  padding: 5px 0 0;
+  padding: 5px 12px 0;
 }
 
 .logo {
   display: flex;
+  flex: 1 1 0;
+  max-width: 180px;
+  height: clamp(54px, 10vw, 76px);
   justify-content: center;
   align-items: center;
-  opacity: 0.7;
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease,
-    filter 0.3s ease;
-}
-
-.logo:hover {
-  opacity: 1;
-  transform: translateY(-3px);
-  filter: drop-shadow(0 0 8px rgba(193, 149, 84, 0.2));
+  opacity: 0.85;
 }
 
 .logo img {
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-}
-
-.strings img {
-  width: 120px;
-}
-
-.asta img {
-  width: 115px;
-}
-
-.suzuki img {
-  width: 145px;
 }
 
 @media (min-width: 900px) {
 
   .wrapper {
-    padding: 20px 0 30px;
-    position: relative;
-    top: 159px;
-    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 20px clamp(24px, 4vw, 60px);
   }
 
   .heading {
-    gap: 28px;
+    flex-shrink: 0;
+    padding-right: 40px;
+    border-right: 1px solid #bcb4aa;
   }
 
   .heading span {
@@ -95,20 +77,44 @@
   }
 
   .logos {
-    gap: 60px;
-    padding: 5px 50px 0;
+    flex: 1;
+    justify-content: space-between;
+    gap: 44px;
+    padding: 5px 24px 0;
   }
 
-  .strings img {
-    width: 250px;
-  }
-
-  .asta img {
-    width: 270px;
-  }
-
-  .suzuki img {
-    width: 280px;
-  }
+  .logo { max-width: 220px; height: 65px; }
 
 }
+@media (max-width: 899px) { .heading { justify-content: center; margin-bottom: 18px; } .logos { flex-wrap: wrap; } .logo { min-width: 100px; } }
+
+/* A compact, distinct band lets the features below have their own space. */
+.wrapper { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 24px 24px; background: #eae6df; }
+.heading { justify-content: center; margin: 0; padding: 0; border: 0; }
+.heading span { color: #526c75; font-size: .67rem; font-weight: 700; letter-spacing: .18em; }
+.logos { flex: none; width: min(100%, 740px); justify-content: center; flex-wrap: wrap; gap: 12px clamp(25px, 4vw, 65px); margin: 0; padding: 0; }
+.logo { flex: 0 1 150px; min-width: 90px; max-width: 150px; height: 42px; opacity: .8; }
+@media (max-width: 600px) { .logos { gap: 8px 20px; } .logo { flex-basis: 110px; height: 38px; } }
+
+/* A milky, translucent surface lets the dark marks remain crisp. */
+.wrapper { background: rgba(255, 255, 255, .52); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-block: 1px solid rgba(130, 123, 113, .16); gap: 12px; padding: 20px 24px 24px; }
+.logos { width: min(100%, 940px); gap: 14px clamp(30px, 5vw, 80px); }
+.logo { flex: 0 1 200px; min-width: 120px; max-width: 200px; height: 68px; opacity: 1; }
+.strings img { transform: scale(1.28); }
+.suzuki img { transform: scale(1.65); }
+@media (min-width: 900px) {
+  .wrapper { flex-direction: row; gap: clamp(24px, 3vw, 48px); padding: 20px clamp(24px, 4vw, 60px); }
+  .heading { flex: none; padding-right: clamp(24px, 3vw, 48px); border-right: 1px solid #c5bdb4; }
+  .logos { flex: 1; width: auto; max-width: none; justify-content: space-around; gap: 20px; }
+}
+@media (max-width: 600px) {
+  .logos { gap: 10px 30px; }
+  .logo { flex: 0 1 125px; min-width: 110px; height: 60px; }
+}
+
+/* Recognition sits between the first and second homepage features. */
+.wrapper { display: flex; flex-direction: column; gap: 22px; padding: 12px 0; background: transparent; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.heading { display: flex; width: 100%; gap: 22px; padding: 0; border: 0; }
+.line { display: block; flex: 1; max-width: none; height: 1px; background: #c6bfb7; }
+.heading span { color: #292724; font-size: .75rem; letter-spacing: .2em; }
+.logos { width: 100%; max-width: none; flex: none; justify-content: space-around; }

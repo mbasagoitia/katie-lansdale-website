@@ -18,8 +18,31 @@
   flex-shrink: 0;
 }
 
+body:has([data-home-redesign]) .footer, body:has([data-about-redesign]) .footer, body:has([data-trio-redesign]) .footer { box-sizing: border-box; top: 0; padding: 24px; background: #f5f1eb; color: #4a4540; }
+body:has([data-listen-redesign]) .footer { box-sizing: border-box; top: 0; padding: 24px; background: #f5f1eb; color: #4a4540; }
+body:has([data-press-redesign]) .footer { box-sizing: border-box; top: 0; padding: 24px; background: #f5f1eb; color: #4a4540; }
+body:has([data-reviews-redesign]) .footer { box-sizing: border-box; top: 0; padding: 24px; background: #f5f1eb; color: #4a4540; }
+body:has([data-publications-redesign]) .footer { box-sizing: border-box; top: 0; padding: 24px; background: #f5f1eb; color: #4a4540; }
+body:has([data-news-redesign]) .footer { box-sizing: border-box; top: 0; padding: 24px; background: #f5f1eb; color: #4a4540; }
+body:has([data-projects-redesign]) .footer { box-sizing: border-box; top: 0; padding: 24px; background: #f5f1eb; color: #4a4540; }
+body:has([data-donations-redesign]) .footer { box-sizing: border-box; top: 0; padding: 24px; background: #f5f1eb; color: #4a4540; }
+body:has([data-contact-redesign]) .footer { box-sizing: border-box; top: 0; padding: 24px; background: #f5f1eb; color: #4a4540; }
+
 @media (min-width: 900px) {
     .footer {
         font-size: 1.2rem;
     }
+}
+
+.inner { width: 100%; max-width: 1380px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.copyright { color: #61584e; font-size: 1rem; }
+@media (min-width: 900px) {
+  .inner { align-items: flex-start; gap: 16px; padding: 10px clamp(0px, 2vw, 36px); text-align: left; }
+  .copyright { text-align: left; }
+}
+
+body:has(:is([data-home-redesign], [data-about-redesign], [data-trio-redesign], [data-listen-redesign], [data-press-redesign], [data-reviews-redesign], [data-publications-redesign], [data-news-redesign], [data-projects-redesign], [data-donations-redesign], [data-contact-redesign])) .footer { background: #303a3b; border-color: #303a3b; padding-block: 30px; }
+body:has(:is([data-home-redesign], [data-about-redesign], [data-trio-redesign], [data-listen-redesign], [data-press-redesign], [data-reviews-redesign], [data-publications-redesign], [data-news-redesign], [data-projects-redesign], [data-donations-redesign], [data-contact-redesign])) .copyright { color: #f5f1eb; }
+@media (max-width: 600px) {
+  body:has(button[aria-label^="Open cart with"]) .footer { padding-bottom: 76px; }
 }

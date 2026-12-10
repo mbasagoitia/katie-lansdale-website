@@ -12,7 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "public/preview-engine/**",
   ]),
+  // Studio navigation is handled by Sanity; plain links deliberately reload it.
+  {files: ["sanity/components/HonorsEditorNotice.tsx", "sanity/components/MusicStoreNotice.tsx"], rules: {"@next/next/no-html-link-for-pages": "off"}},
 ]);
 
 export default eslintConfig;

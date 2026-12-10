@@ -1,14 +1,18 @@
 import {BasketIcon, CogIcon, DocumentIcon} from "@sanity/icons"
-import type {StructureResolver} from "sanity/structure"
 import AddMusicTool from "./components/AddMusicTool/AddMusicTool"
+import type {StructureResolver} from "sanity/structure"
 import {sitePages} from "./sitePages"
 
 function pageItem(S: Parameters<StructureResolver>[0], page: (typeof sitePages)[number]) {
-  return S.listItem().id(page.id).title(page.title).icon(DocumentIcon).child(S.document().schemaType("page").documentId(page.id).title(page.title))
+  return S.listItem()
+    .id(`website-page-${page.id}`)
+    .title(page.title)
+    .icon(DocumentIcon)
+    .child(S.document().id(`website-page-editor-${page.id}`).schemaType("page").documentId(page.id).title(page.title))
 }
 
-export const structure: StructureResolver = (S) => S.list().title("Website Content").items([
-  S.listItem().title("Global Settings").icon(CogIcon).child(S.document().schemaType("siteSettings").documentId("site-settings").title("Global Settings")),
-  S.listItem().title("Website Pages").icon(DocumentIcon).child(S.list().title("Website Pages").items(sitePages.map((page) => pageItem(S, page)))),
-  S.listItem().title("Music Store").icon(BasketIcon).child(S.component(AddMusicTool).title("Music Store")),
+export const structure: StructureResolver = (S) => S.list().id("website-content-root").title("Website Content").items([
+  S.listItem().id("global-settings").title("Global Settings").icon(CogIcon).child(S.document().id("global-settings-editor").schemaType("siteSettings").documentId("site-settings").title("Global Settings")),
+  S.listItem().id("website-pages").title("Website Pages").icon(DocumentIcon).child(S.list().id("website-pages-list").title("Website Pages").items(sitePages.map((page) => pageItem(S, page)))),
+  S.listItem().id("music-store").title("Music Store").icon(BasketIcon).child(S.component(AddMusicTool).id("music-store-panel").title("Music Store")),
 ])

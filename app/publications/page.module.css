@@ -1,0 +1,74 @@
+.page { max-width: 1240px; margin: 32px auto 110px; color: #5c3a21; }
+.header { max-width: none; margin-bottom: 54px; }
+.header h1 { margin: 0; color: #7b583d; font-family: var(--font-cormorant), serif; font-size: clamp(2.6rem, 4vw, 3.35rem); font-weight: 400; letter-spacing: .3px; line-height: .98; }
+.header p { margin: 28px 0 0; color: #68472f; font-family: var(--font-cormorant), serif; font-size: clamp(1.35rem, 2.4vw, 1.65rem); font-style: italic; font-weight: 400; line-height: 1.35; }
+.section { margin-top: 80px; }
+.section h2 { margin: 0 0 26px; color: #68472f; font-family: var(--font-cormorant), serif; font-size: clamp(1.9rem, 3.2vw, 2.45rem); font-weight: 400; letter-spacing: .01em; line-height: 1; }
+.citationList { border-top: 1px solid #dfcdbc; }
+.citation { display: grid; grid-template-columns: minmax(170px, .36fr) minmax(0, 1fr); gap: 28px; padding: 31px 0 34px; border-bottom: 1px solid #dfcdbc; }
+.meta { color: #a86c34; font-family: var(--font-inter), sans-serif; font-size: .76rem; font-weight: 700; letter-spacing: .1em; line-height: 1.45; text-transform: uppercase; }
+.citation h3, .presentation h3, .honor h3 { margin: 0; color: #68472f; font-family: var(--font-cormorant), serif; font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 400; line-height: 1.05; }
+.subtitle { margin: 8px 0 0; color: #68472f; font-family: var(--font-cormorant), serif; font-size: 1.25rem; font-style: italic; line-height: 1.28; }
+.byline, .description, .presentation p, .honor p { margin: 11px 0 0; color: #79583e; font-family: var(--font-inter), sans-serif; font-size: .98rem; line-height: 1.55; }
+.presentationList { border-top: 1px solid #dfcdbc; }
+.presentation { display: grid; grid-template-columns: minmax(170px, .36fr) minmax(0, 1fr); gap: 28px; padding: 31px 0 34px; border-bottom: 1px solid #dfcdbc; }
+.presentation .meta, .honor .meta { margin-bottom: 17px; }
+.entryWithPhotos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 280px); gap: 28px; align-items: start; }
+.entryPhotos { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.entryPhotos figure { margin: 0; }
+.entryPhotos img { display: block; width: 100%; height: auto; }
+.entryPhotos figcaption { margin-top: 8px; color: #79583e; font-family: var(--font-inter), sans-serif; font-size: .78rem; line-height: 1.5; }
+.honorGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.honor { padding: 32px; border: 1px solid #dfcdbc; background: rgba(255, 250, 245, .45); }
+
+@media (max-width: 700px) {
+  .page { margin: 30px auto 80px; }
+  .header { margin-bottom: 42px; }
+  .section { margin-top: 55px; }
+  .citation { grid-template-columns: 1fr; gap: 13px; padding: 28px 0 30px; }
+  .presentation { grid-template-columns: 1fr; gap: 13px; padding: 28px 0 30px; }
+  .honorGrid { grid-template-columns: 1fr; gap: 27px; }
+  .honor { padding: 27px 24px; }
+  .entryWithPhotos { grid-template-columns: 1fr; gap: 20px; }
+  .entryPhotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .entryPhotos.singlePhoto { grid-template-columns: minmax(0, 430px); }
+}
+
+@media (min-width: 701px) {
+  .header h1 { white-space: nowrap; }
+}
+
+.stoneStrip { height: 50px; background: linear-gradient(rgba(111, 81, 53, .20), rgba(111, 81, 53, .20)), url('/images/art/home-rock-strata.png') center 45% / cover; }
+.page { box-sizing: border-box; max-width: 1320px; margin: 0 auto; padding: 56px clamp(24px, 4vw, 60px) 110px; color: #292724; }
+.header { margin-bottom: 50px; }
+.header h1 { max-width: 100%; color: #292724; font-size: clamp(3.1rem, 4.7vw, 4.8rem); line-height: 1.03; letter-spacing: 0; white-space: normal; }
+.section { margin-top: 70px; }
+.section h2 { color: #292724; font-size: clamp(2.2rem, 3.2vw, 3rem); }
+.citationList, .presentationList, .citation, .presentation { border-color: #d2cbc3; }
+.citation, .presentation { grid-template-columns: minmax(170px, .3fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 60px); padding: 36px 0; }
+.meta { color: #526c75; line-height: 1.6; }
+.citation h3, .presentation h3, .honor h3 { color: #292724; font-size: clamp(1.8rem, 2.6vw, 2.35rem); }
+.subtitle { color: #625c55; }
+.byline, .description, .presentation p, .honor p, .entryPhotos figcaption { color: #514b45; line-height: 1.7; }
+.honor { border: 0; background: #eae6df; padding: 34px; }
+@media (max-width: 700px) {
+  .page { margin: 0 auto; padding: 42px 24px 75px; }
+  .section { margin-top: 55px; }
+  .citation, .presentation { grid-template-columns: 1fr; gap: 14px; padding: 28px 0; }
+  .honor { padding: 28px 24px; }
+}
+
+@media (min-width: 901px) {
+  .presentation:has(.entryPhotos) {
+    display: block;
+    margin: 24px 0;
+    padding: clamp(30px, 3vw, 44px);
+    background: #ebe7e0;
+    border: 0;
+  }
+  .presentation:has(.entryPhotos) > .meta { margin: 0 0 22px; max-width: 70ch; }
+  .presentation:has(.entryPhotos) .entryWithPhotos { grid-template-columns: minmax(0, 1fr) minmax(280px, 42%); gap: clamp(36px, 4vw, 64px); align-items: center; }
+  .presentation:has(.entryPhotos) h3 { max-width: 22ch; font-size: clamp(2.1rem, 2.7vw, 2.8rem); line-height: 1.08; }
+  .presentation:has(.entryPhotos) .entryPhotos { gap: 16px; }
+  .presentation:has(.entryPhotos) .entryPhotos figcaption { margin-top: 10px; }
+}

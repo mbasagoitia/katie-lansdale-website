@@ -1,3 +1,4 @@
+import {validMusicPrice} from "@/lib/music-price"
 import {useEffect, useMemo, useState} from "react"
 import {Button, Card, Flex, Stack, Text, TextInput} from "@sanity/ui"
 import {useClient} from "sanity"
@@ -51,7 +52,7 @@ export default function ProductLibrary({onBack}: {onBack: () => void}) {
       <Text size={2} weight="semibold">Choose an uploaded recording or album</Text>
       <TextInput placeholder="Search recordings or albums" value={term} onChange={(event) => setTerm(event.currentTarget.value)} />
       {!candidate && visibleCandidates.map((item) => <Button key={`${item._type}-${item._id}`} text={`${item._type === "album" ? "Album" : "Recording"}: ${item.title}${item.artist ? ` — ${item.artist}` : ""}`} mode="ghost" onClick={() => { setCandidate(item); setSale({title: item.title, price: 0, deliveryTypes: ["digitalDownload"]}) }} />)}
-      {candidate && <Stack space={4}><Flex justify="space-between" align="center"><Text>{`${candidate._type === "album" ? "Album" : "Recording"}: ${candidate.title}`}</Text><Button text="Choose another" mode="bleed" onClick={() => setCandidate(null)} /></Flex><SaleForm draft={sale} onChange={setSale} /><Button text="Create product listing" tone="primary" loading={saving} disabled={!sale.title.trim() || sale.price < 0} onClick={() => void createSale()} /></Stack>}
+      {candidate && <Stack space={4}><Flex justify="space-between" align="center"><Text>{`${candidate._type === "album" ? "Album" : "Recording"}: ${candidate.title}`}</Text><Button text="Choose another" mode="bleed" onClick={() => setCandidate(null)} /></Flex><SaleForm draft={sale} onChange={setSale} /><Button text="Create product listing" tone="primary" loading={saving} disabled={!sale.title.trim() || !validMusicPrice(sale.price)} onClick={() => void createSale()} /></Stack>}
     </Stack></Card>}
     {error && <Card padding={3} tone="critical"><Text>{error}</Text></Card>}
     <Text size={2} weight="semibold">Listed for sale</Text>
