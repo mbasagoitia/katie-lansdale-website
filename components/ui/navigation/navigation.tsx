@@ -1,23 +1,43 @@
 "use client";
 
-import { useState } from "react";
+import { FocusEvent, useEffect, useRef, useState } from "react";
 import Link from "@/components/ui/page-transition/TransitionLink";
 import { HiOutlineMenuAlt3, HiOutlineX } from "react-icons/hi";
+import type {SitePageId} from "@/sanity/sitePages";
 import styles from "./navigation.module.css";
 
-export default function Navigation({siteTitle = "Katie Lansdale", tagline = "Violinist"}: {siteTitle?: string; tagline?: string}) {
+export default function Navigation({siteTitle = "Katie Lansdale", tagline = "Violinist", labels = {}}: {siteTitle?: string; tagline?: string; labels?: Partial<Record<SitePageId, string>>}) {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [mediaOpen, setMediaOpen] = useState(false);
+    const navRef = useRef<HTMLElement>(null);
+    useEffect(() => {
+        const nav = navRef.current;
+        if (!nav) return;
+        const updateHeight = () => document.documentElement.style.setProperty("--site-nav-height", `${nav.getBoundingClientRect().height}px`);
+        updateHeight();
+        const observer = new ResizeObserver(updateHeight);
+        observer.observe(nav);
+        return () => { observer.disconnect(); document.documentElement.style.removeProperty("--site-nav-height"); };
+    }, []);
+    const displayTitle = siteTitle || "Katie Lansdale";
+    const displayTagline = tagline || "Violinist";
+    const label = (id: SitePageId, fallback: string) => labels[id] || fallback;
 
     const closeMenu = () => {
         setMenuOpen(false);
+        setMediaOpen(false);
+    };
+
+    const closeMediaOnBlur = (event: FocusEvent<HTMLDivElement>) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setMediaOpen(false);
     };
 
     return (
-        <nav className={styles.nav}>
+        <nav ref={navRef} className={styles.nav}>
             <div className={styles.navInner}>
                 <div className={styles.logo}>
-                    <h1>{siteTitle}</h1>
-                    <span>{tagline.toUpperCase()}</span>
+                    <h1>{displayTitle}</h1>
+                    <span>{displayTagline.toUpperCase()}</span>
                 </div>
                 <button
                     className={styles.menuButton}
@@ -38,7 +58,7 @@ export default function Navigation({siteTitle = "Katie Lansdale", tagline = "Vio
                             className={styles.topLink}
                             onClick={closeMenu}
                         >
-                            Home
+                            {label("page-home", "Home")}
                         </Link>
                     </div>
                     <div className={styles.navGroup}>
@@ -47,7 +67,7 @@ export default function Navigation({siteTitle = "Katie Lansdale", tagline = "Vio
                             className={styles.topLink}
                             onClick={closeMenu}
                         >
-                            About
+                            {label("page-about", "About")}
                         </Link>
                     </div>
                     <div className={styles.navGroup}>
@@ -56,30 +76,38 @@ export default function Navigation({siteTitle = "Katie Lansdale", tagline = "Vio
                             className={styles.topLink}
                             onClick={closeMenu}
                         >
-                            Lions Gate Trio
+                            {label("page-lions-gate-trio", "Lions Gate Trio")}
                         </Link>
                     </div>
-                    <div className={`${styles.navGroup} ${styles.hasSubmenu}`}>
-                        <Link
-                            href="/media"
-                            className={styles.topLink}
-                            onClick={closeMenu}
+                    <div
+                        className={`${styles.navGroup} ${styles.hasSubmenu} ${mediaOpen ? styles.submenuOpen : ""}`}
+                        onMouseEnter={() => setMediaOpen(true)}
+                        onMouseLeave={() => setMediaOpen(false)}
+                        onFocusCapture={() => setMediaOpen(true)}
+                        onBlurCapture={closeMediaOnBlur}
+                    >
+                        <button
+                            className={`${styles.topLink} ${styles.mediaLabel}`}
+                            type="button"
+                            aria-haspopup="true"
+                            aria-expanded={mediaOpen}
+                            onClick={(event) => { if (event.detail === 0 || window.matchMedia("(hover: none)").matches) setMediaOpen(true) }}
                         >
                             Media
-                        </Link>
+                        </button>
                         <div className={styles.submenu}>
                             <div className={styles.submenuInner}>
                                 <Link href="/watch-listen" onClick={closeMenu}>
-                                    Watch / Listen
+                                    {label("page-watch-listen", "Watch / Listen")}
                                 </Link>
                                 <Link href="/photos-press-kit" onClick={closeMenu}>
-                                    Photos & Press Kit
+                                    {label("page-photos-press-kit", "Photos & Press Kit")}
                                 </Link>
                                 <Link href="/reviews" onClick={closeMenu}>
-                                    Reviews
+                                    {label("page-reviews", "Reviews")}
                                 </Link>
                                 <Link href="/publications" onClick={closeMenu}>
-                                    Publications
+                                    {label("page-publications", "Presentations and Publications")}
                                 </Link>
                             </div>
                         </div>
@@ -90,7 +118,7 @@ export default function Navigation({siteTitle = "Katie Lansdale", tagline = "Vio
                             className={styles.topLink}
                             onClick={closeMenu}
                         >
-                            News & Events
+                            {label("page-news-and-events", "News & Events")}
                         </Link>
                     </div>
                     <div className={styles.navGroup}>
@@ -99,7 +127,7 @@ export default function Navigation({siteTitle = "Katie Lansdale", tagline = "Vio
                             className={styles.topLink}
                             onClick={closeMenu}
                         >
-                            Projects & Affiliations
+                            {label("page-projects-and-affiliations", "Projects & Affiliations")}
                         </Link>
                     </div>
                     <div className={styles.navGroup}>
@@ -108,7 +136,7 @@ export default function Navigation({siteTitle = "Katie Lansdale", tagline = "Vio
                             className={styles.topLink}
                             onClick={closeMenu}
                         >
-                            Donations
+                            {label("page-donations", "Donations")}
                         </Link>
                     </div>
                     <div className={styles.navGroup}>
@@ -117,7 +145,7 @@ export default function Navigation({siteTitle = "Katie Lansdale", tagline = "Vio
                             className={styles.topLink}
                             onClick={closeMenu}
                         >
-                            Contact
+                            {label("page-contact", "Contact")}
                         </Link>
                     </div>
 

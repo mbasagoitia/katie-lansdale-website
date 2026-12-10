@@ -55,7 +55,7 @@ export type SaleDraft = {
   title: string
   shortDescription?: string
   price: number
-  deliveryTypes: Array<"digitalDownload" | "physicalCD">
+  deliveryTypes: Array<"digitalDownload">
 }
 
 export type CreatedMusic = {recordingIds: string[]; workId: string}
@@ -68,7 +68,7 @@ export type MusicLibraryItem = {
   artist: string
   yearReleased?: number
   movementNumber?: number
-  work?: {title: string; composer?: Composer}
+  work?: {_id: string; title: string; composer?: Composer}
   isListed: boolean
   productTitles: string[]
 }

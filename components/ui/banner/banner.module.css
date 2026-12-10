@@ -2,6 +2,15 @@
     width: 100%;
     max-height: 175px;
 }
+body:has([data-home-redesign]) .banner, body:has([data-about-redesign]) .banner, body:has([data-trio-redesign]) .banner { display: none; }
+body:has([data-listen-redesign]) .banner { display: none; }
+body:has([data-press-redesign]) .banner { display: none; }
+body:has([data-reviews-redesign]) .banner { display: none; }
+body:has([data-publications-redesign]) .banner { display: none; }
+body:has([data-news-redesign]) .banner { display: none; }
+body:has([data-projects-redesign]) .banner { display: none; }
+body:has([data-donations-redesign]) .banner { display: none; }
+body:has([data-contact-redesign]) .banner { display: none; }
 
 .banner img {
     object-fit: cover;

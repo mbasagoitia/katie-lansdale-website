@@ -1,0 +1,57 @@
+.page { max-width: 1240px; margin: 40px auto 110px; color: #5c3a21; }
+.header { max-width: 700px; }
+.organization { margin: 0 0 12px; color: #a86c34; font-family: var(--font-inter), sans-serif; font-size: .76rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.header h1, .card h2 { margin: 0; font-family: var(--font-cormorant), serif; font-weight: 400; }
+.header h1 { color: #7b583d; font-size: clamp(2.8rem, 5vw, 4rem); line-height: .96; }
+.excerpt { max-width: 750px; margin: 24px 0 78px; color: #a86c34; font-family: var(--font-cormorant), serif; font-size: 1.5rem; font-style: italic; font-weight: 200; line-height: 1.45; }
+
+.options { display: grid; gap: 34px; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr) 264px; min-height: 310px; border: 1px solid #dfcdbc; background: rgba(255, 252, 248, .82); box-shadow: 0 16px 35px rgba(92, 58, 33, .08); }
+.cardWithoutQr { grid-template-columns: minmax(0, 1fr); }
+.cardContent { display: flex; flex-direction: column; align-items: flex-start; padding: 49px 58px; }
+.organization { margin-bottom: 13px; }
+.card h2 { font-size: clamp(2.15rem, 3.5vw, 3rem); line-height: .98; }
+.description, .comingSoon { max-width: 650px; margin: 22px 0 30px; color: #68472f; font-size: 1.08rem; line-height: 1.7; }
+.comingSoon { font-style: italic; }
+.button, .pending { margin-top: auto; display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 20px; font-family: var(--font-inter), sans-serif; font-size: .81rem; font-weight: 700; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
+.button { background: #7b4220; color: #fffaf5; transition: background-color .2s ease, transform .2s ease; }
+.button:hover, .button:focus-visible { background: #5c3a21; transform: translateY(-2px); }
+.pending { border: 1px solid #d8bea8; color: #9a7152; }
+
+.qrPanel { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 29px 22px; border-left: 1px solid #dfcdbc; background: #f2e6da; text-align: center; }
+.qrLabel { margin: 0 0 13px; color: #7b4220; font-family: var(--font-inter), sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+.qrCode { display: block; width: min(178px, 100%); height: auto; background: #fffaf5; }
+.qrHelp, .qrPending { margin: 13px 0 0; color: #795333; font-size: .88rem; line-height: 1.5; }
+.qrPending { max-width: 170px; font-family: var(--font-cormorant), serif; font-size: 1.25rem; font-style: italic; line-height: 1.25; }
+
+@media (max-width: 760px) {
+  .page { margin: 48px auto 80px; }
+  .excerpt { margin-bottom: 52px; }
+  .card { grid-template-columns: 1fr; }
+  .cardContent { padding: 39px 32px; }
+  .qrPanel { display: none; }
+}
+
+/* A quiet editorial setting keeps the donation options and QR codes legible. */
+.stoneStrip { height: 50px; background: linear-gradient(rgba(112, 72, 45, .16), rgba(112, 72, 45, .16)), url('/images/art/home-rock-strata.png') center 48% / cover; }
+.page { box-sizing: border-box; max-width: 1320px; margin: 0 auto; padding: 56px clamp(24px, 4vw, 60px) 110px; color: #292724; }
+.header { max-width: 850px; margin-bottom: 64px; }
+.header h1 { color: #292724; font-size: clamp(3.5rem, 5.5vw, 5.2rem); line-height: 1; }
+.excerpt { max-width: 780px; margin: 24px 0 0; color: #514b45; font-size: clamp(1.35rem, 1.8vw, 1.65rem); font-weight: 400; line-height: 1.45; }
+.options { gap: 30px; }
+.card { grid-template-columns: minmax(0, 1fr) minmax(250px, 320px); border: 0; background: #eae6df; box-shadow: none; }
+.cardWithoutQr { grid-template-columns: 1fr; }
+.cardContent { padding: clamp(32px, 4.5vw, 66px); }
+.organization { color: #526c75; }
+.card h2 { color: #292724; font-size: clamp(2.6rem, 4vw, 3.5rem); line-height: 1.05; }
+.description, .comingSoon { color: #514b45; }
+.qrPanel { border-left: 1px solid #d4cdc4; background: #e2ddd5; padding: 34px 28px; }
+.qrLabel { color: #526c75; }
+.qrHelp, .qrPending { color: #514b45; }
+.button:focus-visible { outline: 3px solid #526c75; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .page { margin: 0 auto; padding: 42px 24px 75px; }
+  .header { margin-bottom: 42px; }
+  .card { grid-template-columns: 1fr; }
+  .cardContent { padding: 32px 26px; }
+}

@@ -2,48 +2,37 @@ import styles from "./QuoteSlider.module.css";
 
 const quotes = [
   {
-    quote: '"This is one of the best recordings of this music."',
-    attribution: "American Record Guide on her Bach CD",
+    quote: "A stunning musician and wonderful soloist, communicating an infectious joy …a wonderful addition to the international music scene.",
+    attribution: "Berliner Morgenpost",
   },
   {
-    quote:
-      '“These three stunning musicians are wonderful soloists, and as a team, unbeatable. They communicate joy in music-making not only in technical brilliance but in an unbelievable playful lightness, and their joy is infectious…a wonderful addition to the international music scene.”',
-    attribution: "Berliner Morgenpost on the Lions Gate Trio",
+    quote: "Katie Lansdale was a first-class soloist.",
+    attribution: "Boston Globe",
   },
   {
-    quote:
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore rmagna aliqua."',
-    attribution: "placeholder attribution 2",
+    quote: "It was a remarkable evening—one in which the music seemed as it must have when played the very first time, perhaps from still-damp manuscript paper. It was that revealing. It was that good.",
+    attribution: "Raleigh-Durham Spectator, review of Lansdale's performance of the solo Bach violin works",
   },
 ];
+export type Quote = {quote: string; attribution?: string};
 
-type Quote = {quote: string; attribution?: string};
+type QuoteSliderProps = {quotes?: Quote[]; activeIndex?: number; isVisible?: boolean};
 
-export default function QuoteSlider({quotes: cmsQuotes}: {quotes?: Quote[]}) {
+export default function QuoteSlider({quotes: cmsQuotes, activeIndex = 0, isVisible = true}: QuoteSliderProps) {
   const displayQuotes = cmsQuotes?.length ? cmsQuotes : quotes;
+  const activeQuote = displayQuotes[activeIndex % displayQuotes.length];
+
   return (
     <aside className={styles.quotePanel}>
       <div className={styles.quoteBox}>
-        {displayQuotes.map((q, i) => (
-          <figure key={q.quote + i}>
-            <div
-              className={`${styles.quoteDecoration} ${styles.quoteTop}`}
-              aria-hidden="true"
-            >
-            </div>
-
-            <div className={styles.quoteContent}>
-              <blockquote>{q.quote}</blockquote>
-              <figcaption>— {q.attribution}</figcaption>
-            </div>
-
-            <div
-              className={`${styles.quoteDecoration} ${styles.quoteBottom}`}
-              aria-hidden="true"
-            >
-            </div>
-          </figure>
-        ))}
+        <figure>
+          <div className={`${styles.quoteDecoration} ${styles.quoteTop}`} aria-hidden="true" />
+          <div className={`${styles.quoteContent} ${isVisible ? styles.visible : ""}`}>
+            <blockquote>“{activeQuote.quote}”</blockquote>
+            {activeQuote.attribution ? <figcaption>— {activeQuote.attribution}</figcaption> : null}
+          </div>
+          <div className={`${styles.quoteDecoration} ${styles.quoteBottom}`} aria-hidden="true" />
+        </figure>
       </div>
     </aside>
   );
