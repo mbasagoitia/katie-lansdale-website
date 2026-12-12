@@ -1,4 +1,4 @@
-.stoneStrip { height: 50px; background: linear-gradient(rgba(86, 83, 93, .20), rgba(86, 83, 93, .20)), url('/images/art/home-rock-strata.png') center 48% / cover; }
+.stoneStrip { height: 50px; background: linear-gradient(rgba(86, 83, 93, .20), rgba(86, 83, 93, .20)), var(--rock-art-strip, url('/images/art/home-rock-strata.png')) center 48% / cover; }
 .page { box-sizing: border-box; max-width: 1320px; margin: 0 auto; padding: 56px clamp(24px, 4vw, 60px) 110px; color: #292724; }
 .header { margin-bottom: 45px; }
 .header h1 { margin: 0; color: #292724; font-family: var(--font-cormorant), serif; font-size: clamp(3.5rem, 5.5vw, 5.2rem); font-weight: 400; line-height: 1; }

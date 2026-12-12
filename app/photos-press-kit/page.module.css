@@ -25,7 +25,7 @@
 .resourceCopy { max-width: 590px; margin: 20px 0 0; color: #68472f; font-size: 1.04rem; line-height: 1.65; }
 @media (max-width: 760px) { .page { margin: 30px auto 75px; } .header { margin-bottom: 42px; padding-bottom: 30px; } .photoSection, .bioSection, .reviews { margin-top: 58px; } .sectionHeader, .reviewIntro { display: block; } .sectionHeader p { margin-top: 18px; } .reviewGrid { grid-template-columns: 1fr; gap: 16px; margin-top: 26px; } .reviewGrid figure { min-height: 0; } .resources { margin-top: 58px; padding-top: 28px; } .resourceHeading { align-items: flex-start; flex-direction: column; gap: 18px; } }
 
-.stoneStrip { height: 50px; background: linear-gradient(rgba(104, 79, 65, .16), rgba(104, 79, 65, .16)), url('/images/art/home-rock-strata.png') center 42% / cover; }
+.stoneStrip { height: 50px; background: linear-gradient(rgba(104, 79, 65, .16), rgba(104, 79, 65, .16)), var(--rock-art-strip, url('/images/art/home-rock-strata.png')) center 42% / cover; }
 .page { box-sizing: border-box; max-width: 1320px; margin: 0 auto; padding: 56px clamp(24px, 4vw, 60px) 110px; color: #292724; }
 .header { max-width: none; margin-bottom: 50px; padding-bottom: 32px; border-color: #d2cbc3; }
 .header h1 { color: #292724; font-size: clamp(3.4rem, 5.2vw, 5rem); letter-spacing: 0; }

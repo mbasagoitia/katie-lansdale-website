@@ -47,10 +47,36 @@ export default defineType({
     defineField({
       name: "backgroundImage",
       title: "Website Background Image",
-      description: "The image behind the main content card on every page. Choose a wide, textured image that remains readable around the edges.",
       type: "image",
+      hidden: true,
+      deprecated: {reason: "This background is no longer used."},
       options: {hotspot: true},
       fields: [defineField({name: "alt", title: "Alternative text", type: "string"})],
+    }),
+
+    defineField({
+      name: "rockArtStrip",
+      title: "Rock Art Strip",
+      description: "The image shown in the narrow decorative strip across the site.",
+      type: "image",
+      options: {hotspot: true},
+    }),
+
+    defineField({
+      name: "backgroundColor",
+      title: "Site Background Color",
+      type: "string",
+      hidden: true,
+      deprecated: {reason: "The site uses a fixed color scheme."},
+    }),
+
+    defineField({
+      name: "colorScheme",
+      title: "Site Color Scheme",
+      type: "object",
+      hidden: true,
+      deprecated: {reason: "The site uses a fixed color scheme."},
+      fields: ["background", "text", "navigation", "footer", "footerText"].map((name) => defineField({name, title: name, type: "string", validation: (Rule) => Rule.regex(/^#[0-9a-f]{6}$/i, {name: "hex color"})})),
     }),
 
     defineField({

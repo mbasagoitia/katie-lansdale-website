@@ -1,0 +1,21 @@
+name: Retry music fulfillment
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: retry-music-fulfillment
+  cancel-in-progress: false
+jobs:
+  retry:
+    if: ${{ vars.FULFILLMENT_SITE_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retry pending fulfillment jobs
+        env:
+          SITE_URL: ${{ vars.FULFILLMENT_SITE_URL }}
+          RETRY_SECRET: ${{ secrets.FULFILLMENT_CRON_SECRET }}
+        run: |
+          test -n "$SITE_URL" && test -n "$RETRY_SECRET" || { echo "Configure FULFILLMENT_SITE_URL and FULFILLMENT_CRON_SECRET."; exit 1; }
+          curl --fail --silent --show-error --max-time 65 -X POST -H "Authorization: Bearer $RETRY_SECRET" "$SITE_URL/api/fulfillment/retry"

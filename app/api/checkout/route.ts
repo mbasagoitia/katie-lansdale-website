@@ -21,7 +21,8 @@ export async function POST(request: Request) {
   if (!origin || !isHttpUrl(origin)) return NextResponse.json({message: "We could not determine the checkout return address."}, {status: 400})
 
   const stripe = new Stripe(secretKey)
-  const session = await stripe.checkout.sessions.create({
+  let session: Stripe.Checkout.Session
+  try { session = await stripe.checkout.sessions.create({
     mode: "payment",
     line_items: cart.quote.lines.map((line) => ({
       quantity: 1,
@@ -34,10 +35,12 @@ export async function POST(request: Request) {
     metadata: {product_ids: cart.ids.join(",")},
     success_url: `${origin}/watch-listen/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/watch-listen/checkout/cancel`,
-  })
+  }) } catch {
+    return NextResponse.json({message: "We couldn’t open checkout. Please try again."}, {status: 503})
+  }
 
   if (!session.url) return NextResponse.json({message: "We could not create a checkout session. Please try again."}, {status: 502})
-  return NextResponse.json({url: session.url})
+  return NextResponse.json({url: session.url, sessionId: session.id})
 }
 
 function isHttpUrl(value: string): boolean {

@@ -43,10 +43,14 @@
   .cover { width: min(100%, 460px); }
   .tracks { margin-top: 68px; }
   .track { grid-template-columns: 1fr; gap: 15px; }
+  .workTitleRow { gap: 16px; }
+  .workTitleRow h3 { flex-basis: 100%; }
+  .workTitleRow > div { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+  .workMeta { margin-top: 18px; }
 }
 .shopNavigation { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 35px; }
 
-.stoneStrip { height: 50px; background: linear-gradient(rgba(41, 76, 91, .22), rgba(41, 76, 91, .22)), url('/images/art/home-rock-strata.png') center 50% / cover; }
+.stoneStrip { height: 50px; background: linear-gradient(rgba(41, 76, 91, .22), rgba(41, 76, 91, .22)), var(--rock-art-strip, url('/images/art/home-rock-strata.png')) center 50% / cover; }
 .page { box-sizing: border-box; max-width: 1320px; margin: 0 auto; padding: 56px clamp(24px, 4vw, 60px) 110px; color: #292724; }
 .hero h1, .sectionHeading h2, .workHeader h3, .track h4, .purchaseAction strong { color: #292724; }
 .hero h1 { line-height: 1; }

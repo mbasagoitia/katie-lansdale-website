@@ -84,7 +84,7 @@
 }
 
 /* Editorial music catalogue: keep purchase and native preview controls intact. */
-.stoneStrip { height: 50px; background: linear-gradient(rgba(41, 76, 91, .22), rgba(41, 76, 91, .22)), url('/images/art/home-rock-strata.png') center 50% / cover; }
+.stoneStrip { height: 50px; background: linear-gradient(rgba(41, 76, 91, .22), rgba(41, 76, 91, .22)), var(--rock-art-strip, url('/images/art/home-rock-strata.png')) center 50% / cover; }
 .page { box-sizing: border-box; max-width: 1320px; margin: 0 auto; padding: 56px clamp(24px, 4vw, 60px) 110px; color: #292724; }
 .intro { margin-bottom: 30px; }
 .intro h1 { color: #292724; font-size: clamp(3.5rem, 6vw, 5.5rem); letter-spacing: 0; }

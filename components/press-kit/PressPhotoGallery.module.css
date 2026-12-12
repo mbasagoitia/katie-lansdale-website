@@ -10,4 +10,4 @@
 .fullImage { object-fit: contain; }
 .closeButton { position: fixed; top: 22px; right: 30px; width: 42px; height: 42px; border: 1px solid rgba(255, 250, 245, .7); background: transparent; color: #fffaf5; cursor: pointer; font-size: 2rem; line-height: 1; }
 @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lightbox { padding: 25px; } .lightboxImage { height: min(76vh, 700px); } }
-@media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 500px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .caption { padding: 20px 8px 8px; font-size: .62rem; } }

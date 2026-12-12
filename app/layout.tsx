@@ -8,6 +8,7 @@ import StudioAwareShell from "@/components/ui/StudioAwareShell";
 import { getNavigationLabels, getSiteSettings } from "@/sanity/data/pages";
 import {urlFor} from "@/sanity/lib/image";
 import type {SanityImageSource} from "@sanity/image-url";
+import type {CSSProperties} from "react";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -29,17 +30,16 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const [settings, navigationLabels] = await Promise.all([getSiteSettings(), getNavigationLabels()]);
-  const backgroundImageUrl = settings?.backgroundImage?.asset
-    ? urlFor(settings.backgroundImage as SanityImageSource).width(2400).height(1600).fit("crop").url()
-    : "/images/art/rock-art.png";
+  const stripUrl = settings?.rockArtStrip?.asset
+    ? urlFor(settings.rockArtStrip as SanityImageSource).width(2400).auto("format").url()
+    : "/images/art/home-rock-strata.png";
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${cormorant.variable} ${roboto.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" style={{"--rock-art-strip": `url(${JSON.stringify(stripUrl)})`} as CSSProperties}>
         <StudioAwareShell
-          backgroundImageUrl={backgroundImageUrl}
           banner={<Banner />}
           navigation={<Navigation siteTitle={settings?.siteTitle} tagline={settings?.tagline} labels={navigationLabels} />}
           footer={<Footer copyright={settings?.copyright} />}
