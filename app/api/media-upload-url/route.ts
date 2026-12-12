@@ -24,7 +24,8 @@ export async function POST(request: Request) {
 
   const extension = fileExtension(payload.fileName, mediaType)
   const bucket = buckets[payload.kind][mediaType]
-  const path = `recordings/${new Date().getUTCFullYear()}/${crypto.randomUUID()}.${extension}`
+  const safeName = payload.fileName.replace(/[^a-zA-Z0-9._-]+/g, "_").replace(/^\.+/, "").slice(-180) || `recording.${extension}`
+  const path = `recordings/${new Date().getUTCFullYear()}/${crypto.randomUUID()}/${safeName}`
   const {data, error} = await supabaseAdmin.storage.from(bucket).createSignedUploadUrl(path)
   if (error || !data?.token) return NextResponse.json({error: error?.message || "Could not create an upload URL."}, {status: 500})
 

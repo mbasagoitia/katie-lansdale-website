@@ -2,14 +2,19 @@ import { defineQuery, groq } from "next-sanity";
 
 const productProjection = groq`
   _id,
-  title,
+  "title": coalesce(select(productKind == "album" => album->title, productKind == "work" => work->title, productKind == "recording" => recordings[0]->title), title),
   slug,
-  shortDescription,
   price,
   productKind,
   deliveryTypes,
   type,
   availableForPurchase,
+  "listingEligible": select(
+    productKind == "album" => true,
+    productKind == "work" && defined(album._ref) => count(*[_type == "product" && productKind == "album" && availableForPurchase == true && album._ref == ^.album._ref]) > 0,
+    productKind == "recording" => (!defined(album._ref) || count(*[_type == "product" && productKind == "album" && availableForPurchase == true && album._ref == ^.album._ref]) > 0) && count(*[_type == "product" && productKind == "work" && availableForPurchase == true && count(recordings) > 1 && work._ref == ^.recordings[0]->work._ref && coalesce(album._ref, "") == coalesce(^.album._ref, "") && ^.recordings[0]._ref in recordings[]._ref]) > 0,
+    true
+  ),
   "coverArt": coalesce(album->coverArt, recordings[0]->coverArt),
   album->{
     _id,

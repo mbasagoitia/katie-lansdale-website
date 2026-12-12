@@ -16,6 +16,7 @@ export default defineType({
       name: "title",
       title: "Product Title",
       type: "string",
+      hidden: true,
       validation: (Rule) => Rule.required(),
     }),
 
@@ -23,6 +24,7 @@ export default defineType({
       name: "shortDescription",
       title: "Short Description",
       type: "text",
+      hidden: true,
       rows: 3,
     }),
 
@@ -96,11 +98,9 @@ export default defineType({
       name: "album",
       title: "Album",
       description:
-        "Optional reference to the album associated with this product.",
+        "Album whose sale options include this product, when applicable.",
       type: "reference",
       to: [{ type: "album" }],
-      hidden: ({ parent }) =>
-        parent?.productKind !== "album",
     }),
 
     defineField({
@@ -139,6 +139,7 @@ export default defineType({
       type: "type",
       album: "album.title",
       work: "work.title",
+      recordingTitle: "recordings.0.title",
       recordings: "recordings",
     },
 
@@ -150,6 +151,7 @@ export default defineType({
     album,
     work,
     recordings,
+    recordingTitle,
   }: {
     title: string;
     productKind: ProductKind;
@@ -158,6 +160,7 @@ export default defineType({
     album?: string;
     work?: string;
     recordings?: unknown[];
+    recordingTitle?: string;
   }) {
       const productType = (deliveryTypes?.length
         ? deliveryTypes
@@ -182,7 +185,7 @@ export default defineType({
           : "No recordings selected");
 
       return {
-        title,
+        title: (productKind === "album" ? album : productKind === "work" ? work : productKind === "recording" ? recordingTitle : undefined) || title,
         subtitle: `${kindLabel} — ${productType} — ${item}`,
       };
     },

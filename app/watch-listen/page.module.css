@@ -92,6 +92,9 @@
 .sectionNav { display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 54px); padding: 0 0 16px; border-bottom: 1px solid #b9bfbd; }
 .sectionNav a { color: #395b69; font-family: var(--font-cormorant), serif; font-size: 1.7rem; text-decoration: none; }
 .sectionNav a:hover, .sectionNav a:focus-visible { text-decoration: underline; text-underline-offset: 7px; }
+@media (prefers-reduced-motion: no-preference) {
+  :global(html):has(.page) { scroll-behavior: smooth; }
+}
 .singleCategory + .singleCategory { margin-top: 56px; }
 .singleCategory > h3 { color: #395b69; font-family: var(--font-cormorant), serif; font-size: 2rem; font-weight: 400; margin: 0 0 20px; }
 .section { scroll-margin-top: 24px; margin-top: 44px; }
@@ -118,6 +121,20 @@
 .listItemVideo .listPreview { width: min(100%, 760px); }
 .videoCover { width: 96px; float: left; margin: 0 20px 12px 0; }
 .videoCover .cover { width: 100%; }
+.workGroup { padding: 32px 0; border-bottom: 1px solid #d2cbc3; }
+.workComposer, .workTrackNumber { color: #526c75; font-family: var(--font-inter), sans-serif; font-size: .74rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.workIntro { display: flex; align-items: flex-start; gap: 28px; }
+.workCover { width: 128px; flex: 0 0 128px; }
+.workCover .cover { aspect-ratio: 1; min-height: 0; }
+.workHeading { flex: 1; min-width: 0; }
+.workHeader { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.workHeader h3 { margin: 8px 0; color: #292724; font-family: var(--font-cormorant), serif; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 400; line-height: 1; }
+.workMovementList { margin-top: 12px; color: #526c75; font-size: .9rem; font-style: italic; }
+.workMovements { margin-top: 28px; }
+.workMovement { display: grid; grid-template-columns: minmax(210px, .9fr) minmax(260px, 1.1fr); gap: 32px; align-items: center; padding: 20px 0; border-bottom: 1px solid #d2cbc3; }
+.workTrackInfo { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; }
+.movementTitle { margin: 0 0 5px; font-family: var(--font-cormorant), serif; font-size: 1.45rem; line-height: 1; }
+.workTrackPurchase { display: grid; gap: 14px; min-width: 0; }
 @media (max-width: 700px) {
   .page { padding: 42px 24px 75px; }
   .intro { margin-bottom: 24px; }
@@ -133,4 +150,8 @@
   .singleTile .cover { aspect-ratio: 1; }
   .tileContent { padding-left: 18px; }
   .listItemVideo { grid-template-columns: 1fr; }
+  .workHeader { flex-direction: column; }
+  .workIntro { gap: 18px; }
+  .workCover { width: 88px; flex-basis: 88px; }
+  .workMovement { grid-template-columns: 1fr; gap: 12px; }
 }

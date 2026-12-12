@@ -37,14 +37,16 @@ async function readDuration(file: File, mediaType: RecordingMediaType): Promise<
   const source = URL.createObjectURL(file)
   const media = document.createElement(mediaType)
   media.preload = "metadata"
-  media.src = source
   try {
     const seconds = await new Promise<number | undefined>((resolve) => {
-      const cleanup = () => { media.removeEventListener("loadedmetadata", loaded); media.removeEventListener("error", failed) }
+      const cleanup = () => { window.clearTimeout(timer); media.removeEventListener("loadedmetadata", loaded); media.removeEventListener("error", failed) }
       const loaded = () => { cleanup(); resolve(Number.isFinite(media.duration) ? media.duration : undefined) }
       const failed = () => { cleanup(); resolve(undefined) }
+      const timer = window.setTimeout(failed, 10000)
       media.addEventListener("loadedmetadata", loaded)
       media.addEventListener("error", failed)
+      media.src = source
+      media.load()
     })
     return seconds === undefined ? undefined : formatDuration(seconds)
   } finally { URL.revokeObjectURL(source) }

@@ -6,7 +6,7 @@ export type Composer = {
   sortName?: string
 }
 
-export type Movement = {number: number; title: string}
+export type Movement = {number: number; title: string; clientKey?: string}
 
 export type Work = {
   _id: string
@@ -42,6 +42,11 @@ export type RecordingDraft = {
   previewVideo?: string
   fullVideo?: string
   coverArt?: unknown
+  /** Browser-only files retained while navigating the upload workflow. */
+  fullFile?: File
+  previewFile?: File
+  previewSource?: "generated" | "custom"
+  movementKey?: string
 }
 
 export type AlbumDraft = {
@@ -65,10 +70,11 @@ export type AlbumPiece = {workId: string; title: string; recordingIds: string[]}
 export type MusicLibraryItem = {
   _id: string
   title: string
+  mediaType?: "audio" | "video"
   artist: string
   yearReleased?: number
   movementNumber?: number
-  work?: {_id: string; title: string; composer?: Composer}
+  work?: {_id: string; title: string; titleDraft?: boolean; composer?: Composer}
   isListed: boolean
   productTitles: string[]
 }

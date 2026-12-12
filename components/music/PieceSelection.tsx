@@ -36,3 +36,10 @@ export function MovementCheckbox({movement, piece, movementChoices, albumChoices
   }
   return <label className={styles.movement}><input type="checkbox" checked={selected} onChange={toggle} disabled={albumAdded || !canSplit} /><span>{albumAdded ? "Included in album" : !canSplit || pieceAdded ? "Included in piece" : `Add movement to cart · $${movement.price.toFixed(2)}`}</span></label>
 }
+
+export function IncludedMovementCheckbox({pieceId, albumIds}: {pieceId: string; albumIds: string[]}) {
+  const cart = useSyncExternalStore(subscribeToCart, readCart, () => EMPTY_CART)
+  const albumAdded = cart.some((item) => albumIds.includes(item.id))
+  if (!albumAdded && !cart.some((item) => item.id === pieceId)) return null
+  return <label className={styles.movement}><input type="checkbox" checked disabled readOnly /><span>{albumAdded ? "Included in album" : "Included in piece"}</span></label>
+}

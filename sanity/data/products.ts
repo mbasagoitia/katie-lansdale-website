@@ -4,22 +4,22 @@ import { allProductsQuery, productBySlugQuery, productsByIdsForDeliveryQuery, pr
 import { Product } from "@/types/product";
 
 type ProductRecording = Product["recordings"][number]
-type RawProduct = Omit<Product, "recordings"> & {recordings?: Array<ProductRecording | null>}
+type RawProduct = Omit<Product, "recordings"> & {recordings?: Array<ProductRecording | null>; listingEligible?: boolean}
 
 export async function getProducts(): Promise<Product[]> {
-  const products = await client.fetch<RawProduct[]>(allProductsQuery)
-  return products.map(normalizeProduct)
+  const products = await client.withConfig({useCdn: false}).fetch<RawProduct[]>(allProductsQuery)
+  return products.filter((product) => product.listingEligible !== false).map(normalizeProduct)
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  const product = await client.fetch<RawProduct | null>(productBySlugQuery, {slug})
-  return product ? normalizeProduct(product) : null
+  const product = await client.withConfig({useCdn: false}).fetch<RawProduct | null>(productBySlugQuery, {slug})
+  return product && product.listingEligible !== false ? normalizeProduct(product) : null
 }
 
 export async function getProductsByIds(ids: string[]): Promise<Product[]> {
   if (!ids.length) return []
   const products = await client.withConfig({useCdn: false}).fetch<RawProduct[]>(productsByIdsQuery, {ids})
-  return products.map(normalizeProduct)
+  return products.filter((product) => product.listingEligible !== false).map(normalizeProduct)
 }
 
 /** Used only after Stripe has verified a paid checkout session. */

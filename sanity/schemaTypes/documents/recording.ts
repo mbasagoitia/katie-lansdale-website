@@ -1,10 +1,12 @@
 import { defineField, defineType } from "sanity";
+import MusicEditorInput from "../../components/MusicEditorInput";
 import {FullAudioInput, FullVideoInput, PreviewAudioInput, PreviewVideoInput} from "../../components/RecordingMediaInput";
 
 export default defineType({
   name: "recording",
   title: "Recordings",
   type: "document",
+  components: {input: MusicEditorInput},
 
   fields: [
     defineField({
@@ -22,6 +24,21 @@ export default defineType({
       type: "string",
       initialValue: "Katie Lansdale",
       validation: (Rule) => Rule.required(),
+    }),
+
+    defineField({
+      name: "performer",
+      title: "Previous performer field",
+      type: "string",
+      hidden: true,
+      deprecated: {reason: "Retained for older recordings; use Artist."},
+    }),
+
+    defineField({
+      name: "recordingYear",
+      title: "Recording year",
+      description: "The year this performance was recorded, if known.",
+      type: "number",
     }),
 
     defineField({
@@ -83,14 +100,6 @@ export default defineType({
     }),
 
     defineField({
-      name: "previewAudio",
-      title: "Preview audio",
-      type: "string",
-      hidden: ({ parent }) => parent?.mediaType !== "audio",
-      components: {input: PreviewAudioInput},
-    }),
-
-    defineField({
       name: "fullAudio",
       title: "Full audio",
       type: "string",
@@ -99,11 +108,19 @@ export default defineType({
     }),
 
     defineField({
-      name: "previewVideo",
-      title: "Preview video",
+      name: "previewAudio",
+      title: "Preview audio",
+      type: "string",
+      hidden: ({ parent }) => parent?.mediaType !== "audio",
+      components: {input: PreviewAudioInput},
+    }),
+
+    defineField({
+      name: "fullVideo",
+      title: "Full video",
       type: "string",
       hidden: ({ parent }) => parent?.mediaType !== "video",
-      components: {input: PreviewVideoInput},
+      components: {input: FullVideoInput},
     }),
 
     defineField({
@@ -116,11 +133,11 @@ export default defineType({
     }),
 
     defineField({
-      name: "fullVideo",
-      title: "Full video",
+      name: "previewVideo",
+      title: "Preview video",
       type: "string",
       hidden: ({ parent }) => parent?.mediaType !== "video",
-      components: {input: FullVideoInput},
+      components: {input: PreviewVideoInput},
     }),
   ],
 

@@ -4,13 +4,14 @@ import Link from "next/link"
 import {notFound} from "next/navigation"
 import type {SanityImageSource} from "@sanity/image-url"
 import AddToCartButton from "@/components/music/AddToCartButton"
+import RefreshListings from "@/components/music/RefreshListings"
 import {MovementCheckbox, PieceButton} from "@/components/music/PieceSelection"
 import {getProductBySlug, getProducts} from "@/sanity/data/products"
 import {urlFor} from "@/sanity/lib/image"
 import type {Product} from "@/types/product"
 import styles from "./page.module.css"
 
-export const revalidate = 60
+export const dynamic = "force-dynamic"
 
 type PageProps = {params: Promise<{slug: string}>}
 type Recording = Product["recordings"][number]
@@ -37,15 +38,16 @@ export default async function AlbumPage({params}: PageProps) {
     : null
   const workGroups = groupRecordingsByWork(product.recordings)
   const trackProducts = new Map(products
-    .filter((candidate) => candidate.productKind === "recording" && candidate.recordings.length === 1)
+    .filter((candidate) => candidate.productKind === "recording" && candidate.album?._id === product.album?._id && product.album?._id && candidate.recordings.length === 1)
     .map((candidate) => [candidate.recordings[0]._id, candidate]))
-  const workProduct = (workId: string, recordings: Recording[]) => products.find((candidate) => candidate.productKind === "work" && candidate.work?._id === workId && candidate.recordings.length === recordings.length && recordings.every((recording) => candidate.recordings.some((item) => item._id === recording._id)))
+  const workProduct = (workId: string, recordings: Recording[]) => products.find((candidate) => candidate.productKind === "work" && candidate.album?._id === product.album?._id && product.album?._id && candidate.work?._id === workId && candidate.recordings.length === recordings.length && recordings.every((recording) => candidate.recordings.some((item) => item._id === recording._id)))
   const choices = products.map((item) => ({id: item._id, title: item.title, price: item.price, mediaTypes: [...new Set(item.recordings.map((recording) => recording.mediaType))], recordingIds: item.recordings.map((recording) => recording._id)}))
   const albumChoices = choices.filter((item) => products.some((candidate) => candidate._id === item.id && candidate.productKind === "album"))
   const albumRecordingIds = new Set(product.recordings.map((recording) => recording._id))
-  const replaceIds = choices.filter((item) => item.id !== product._id && item.recordingIds.some((id) => albumRecordingIds.has(id))).map((item) => item.id)
+  const replaceIds = choices.filter((item) => item.id !== product._id && products.find((candidate) => candidate._id === item.id)?.productKind !== "album" && item.recordingIds.length > 0 && item.recordingIds.every((id) => albumRecordingIds.has(id))).map((item) => item.id)
 
   return <div data-listen-redesign>
+    <RefreshListings />
     <div className={styles.stoneStrip} aria-hidden="true" />
     <div className={styles.page}>
     <div className={styles.shopNavigation}>

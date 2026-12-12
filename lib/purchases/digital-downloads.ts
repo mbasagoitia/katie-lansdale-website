@@ -17,15 +17,12 @@ export type DigitalDownload = {
 
 /** Creates short-lived links only for the digital recordings included in paid products. */
 export async function createDigitalDownloads(products: Product[]): Promise<DigitalDownload[]> {
-  const deliveredRecordingIds = new Set<string>()
   const downloads: DigitalDownload[] = []
 
   for (const product of products) {
     if (!isDigital(product)) throw new Error(`Product ${product._id} is not configured for digital delivery.`)
     if (!product.recordings.length) throw new Error(`Product ${product._id} has no recordings to deliver.`)
     const recordings = await Promise.all(product.recordings.map(async (recording) => {
-      if (deliveredRecordingIds.has(recording._id)) return null
-      deliveredRecordingIds.add(recording._id)
       const path = recording.mediaType === "video" ? recording.fullVideo : recording.fullAudio
       if (!path) throw new Error(`Recording ${recording._id} has no full file for delivery.`)
       const bucket = recording.mediaType === "video" ? "video-full" : "audio-full"
@@ -36,8 +33,7 @@ export async function createDigitalDownloads(products: Product[]): Promise<Digit
       }
       return {title: recording.title, url: data.signedUrl, workTitle: recording.work?.title}
     }))
-    const availableRecordings = recordings.filter((recording): recording is NonNullable<typeof recording> => Boolean(recording))
-    if (availableRecordings.length) downloads.push({productTitle: product.title, productKind: product.productKind, recordings: availableRecordings})
+    downloads.push({productTitle: product.title, productKind: product.productKind, recordings})
   }
 
   return downloads

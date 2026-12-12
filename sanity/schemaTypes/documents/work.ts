@@ -1,9 +1,13 @@
 import { defineField, defineType } from "sanity";
+import MusicEditorInput from "../../components/MusicEditorInput";
+import ComposerSelectInput from "../../components/ComposerSelectInput";
+import WorkMovementsInput, {WorkMovementItem} from "../../components/WorkMovementsInput";
 
 export default defineType({
   name: "work",
   title: "Works",
   type: "document",
+  components: {input: MusicEditorInput},
   
 
   fields: [
@@ -34,6 +38,7 @@ export default defineType({
       title: "Composer",
       type: "reference",
       to: [{ type: "composer" }],
+      components: {input: ComposerSelectInput},
       validation: (Rule) => Rule.required(),
     }),
 
@@ -62,9 +67,11 @@ export default defineType({
       title: "Movements",
       description: "Add each movement in performance order.",
       type: "array",
+      components: {input: WorkMovementsInput},
       of: [
         {
           type: "object",
+          components: {item: WorkMovementItem},
           fields: [
             defineField({
               name: "number",
