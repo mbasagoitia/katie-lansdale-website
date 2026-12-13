@@ -5,7 +5,7 @@ The contact form sends messages through [Resend](https://resend.com/). Add these
 ```bash
 RESEND_API_KEY=re_...
 CONTACT_FROM_EMAIL="Katie Lansdale Website <contact@your-verified-domain.com>"
-CONTACT_RECIPIENT_EMAIL=marika.basagoitia@gmail.com
+CONTACT_RECIPIENT_EMAIL=ktlansdale@gmail.com
 ```
 
-`CONTACT_RECIPIENT_EMAIL` defaults to `marika.basagoitia@gmail.com` while testing. For a Resend test account, use `Katie Lansdale Website <onboarding@resend.dev>` as the sender; it can send only to the account owner. Before accepting public contact messages, replace it with an address on a domain verified in Resend. Do not use `NEXT_PUBLIC_` for any of these values.
+The Contact page's `contactRecipientEmail` setting in Sanity takes precedence over `CONTACT_RECIPIENT_EMAIL`; both should be Katie's address. The fallback is also Katie's address. Resend's `onboarding@resend.dev` sender can send only to its account owner, so messages to Katie will fail until a sender domain is verified. Do not use `NEXT_PUBLIC_` for these values. See [the launch checklist](launch-checklist.md) for setup and verification.

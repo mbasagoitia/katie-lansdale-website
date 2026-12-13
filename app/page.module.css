@@ -4,7 +4,7 @@
 
 .firstScreen { display: flex; flex-direction: column; }
 
-.stoneStrip { position: relative; z-index: 1; flex: none; height: 50px; background: url('/images/art/home-rock-strata.png') center 50% / cover; box-shadow: 0 5px 10px rgba(31, 29, 27, .18); }
+.stoneStrip { position: relative; z-index: 1; flex: none; height: 50px; background: var(--rock-art-strip, url('/images/art/home-rock-strata.png')) center 50% / cover; box-shadow: 0 5px 10px rgba(31, 29, 27, .18); }
 .features { display: grid; gap: clamp(36px, 5vw, 70px); max-width: 1500px; margin: 0 auto; padding: 70px clamp(24px, 4vw, 60px) 100px; }
 .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
 .feature[data-reveal], .featuredReveal[data-reveal] { transition: opacity .7s ease-out, transform .7s cubic-bezier(.22, 1, .36, 1); }

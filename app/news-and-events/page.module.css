@@ -27,7 +27,7 @@
 
 @media (max-width: 720px) { .page { margin: 38px auto 70px; } .header { margin-bottom: 44px; } .monthHeading { font-size: clamp(2.1rem, 12vw, 3.1rem); } .contentSection { margin-bottom: 45px; } .item { grid-template-columns: 1fr; gap: 20px; padding: 25px 0; } .details { padding: 0; } .imagePlaceholder { min-height: 220px; } }
 
-.stoneStrip { height: 50px; background: linear-gradient(rgba(96, 84, 57, .16), rgba(96, 84, 57, .16)), url('/images/art/home-rock-strata.png') center 48% / cover; }
+.stoneStrip { height: 50px; background: linear-gradient(rgba(96, 84, 57, .16), rgba(96, 84, 57, .16)), var(--rock-art-strip, url('/images/art/home-rock-strata.png')) center 48% / cover; }
 .page { box-sizing: border-box; max-width: 1320px; margin: 0 auto; padding: 56px clamp(24px, 4vw, 60px) 110px; color: #292724; }
 .header { max-width: none; margin: 0 0 58px; }
 .header h1 { margin: 0; color: #292724; font: 400 clamp(3.5rem, 5.5vw, 5.2rem)/1 var(--font-cormorant), serif; }

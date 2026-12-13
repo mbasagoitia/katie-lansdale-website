@@ -1,6 +1,7 @@
 "use client"
 
 import {useEffect, useState} from "react"
+import {createPortal} from "react-dom"
 import styles from "./BioResources.module.css"
 
 type Bio = {
@@ -36,7 +37,7 @@ export default function BioResources({bios}: Props) {
       </article>)}
     </div>
 
-    {activeBio && <div className={styles.backdrop} role="presentation" onClick={() => setActiveBio(null)}>
+    {activeBio && createPortal(<div className={styles.backdrop} role="presentation" onClick={() => setActiveBio(null)}>
       <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby={`bio-${activeBio.id}-title`} onClick={(event) => event.stopPropagation()}>
         <div className={styles.modalHeader}>
           <div>
@@ -49,6 +50,6 @@ export default function BioResources({bios}: Props) {
         </div>
         <a className={styles.modalDownload} href={`/api/press-kit/bio/${activeBio.id}`}>Download PDF <span aria-hidden="true">↓</span></a>
       </section>
-    </div>}
+    </div>, document.body)}
   </>
 }

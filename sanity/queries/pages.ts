@@ -56,5 +56,5 @@ export const pageNavigationQuery = groq`
 `
 
 export const siteSettingsQuery = groq`
-  *[_id == "site-settings"][0]{siteTitle, tagline, copyright, seoTitle, seoDescription, backgroundImage{alt, asset->{_id, url, metadata {dimensions, lqip}}}}
+  *[_id == "site-settings"][0]{siteTitle, tagline, copyright, seoTitle, seoDescription, rockArtStrip{..., asset->{_id, url, metadata {dimensions, lqip}}}}
 `

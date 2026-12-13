@@ -1,0 +1,50 @@
+# Katie Lansdale website: launch checklist
+
+This is a handoff for the new Next.js website. As of December 12, 2026, the domain still serves the existing GoDaddy site and the separate Vercel deployment is a test deployment. Do not switch DNS or accept real payments until the steps below are complete and tested. The CMS contact recipient has been set to `ktlansdale@gmail.com`; the current Resend onboarding sender cannot deliver to that address unless it is the Resend account owner's address.
+
+## 1. Replace the exposed Sanity write token first
+
+Treat the existing token as exposed: it appeared in diagnostic output, including during this launch audit. Do not paste tokens into chat, GitHub, public variables, or screenshots.
+
+1. Sign in at [Sanity Manage](https://www.sanity.io/manage), select this project's settings, and find API tokens. Create a new project token with the minimum permissions required for the site's existing content, transaction, and fulfillment writes. Record it temporarily in a password manager; it is shown only when created.
+2. Replace `SANITY_API_WRITE_TOKEN` in every server-side deployment that uses the old token, including the intended production Vercel project and the separate test project if it will continue running. Replace the local `.env.local` value if local editing or testing is needed. Check any other scripts, integrations, or scheduled workers that use it. Never prefix it with `NEXT_PUBLIC_`.
+3. Redeploy each affected Vercel environment, since changing a variable does not update an existing deployment. Verify a CMS write, a transaction record, and fulfillment on the appropriate test environment. If any integration is unknown, investigate it before revocation.
+4. Revoke the old token in Sanity Manage promptly after the replacements are verified. Verify that the old token is no longer used. See [Sanity authentication and tokens](https://www.sanity.io/docs/content-lake/http-auth).
+
+## 2. Transfer the existing data and accounts
+
+**Supabase:** Katie creates her own organization and selects a plan that supports the current project's features and expected costs. She invites Marika's existing Supabase account to that organization. As an owner of the current source organization, Marika opens the project's General Settings → Transfer project and selects Katie's organization. Read the transfer preview, resolve blockers and review billing, add-ons, integrations and access before confirming. A project transfer preserves the database, authentication, storage buckets and files, project URL and API keys; organization-scoped management tokens and integrations can be affected. Back up and verify important content, then check a private file download and ZIP after transfer. See [Supabase transfer guide](https://supabase.com/docs/guides/platform/project-transfer) and [ownership handoff](https://supabase.com/docs/guides/platform/project-transfer/transfer-ownership).
+
+**Sanity:** Katie creates a Sanity organization and adds appropriate billing and permissions. Invite Marika with the role necessary to move the project. In Sanity Manage, select the existing project → Settings → Danger zone → Transfer ownership, choose Katie's organization, and complete any destination approval. Move the existing project rather than recreating it so its project ID, content and assets remain associated with the project. Verify permissions, billing, Studio login, published and draft pages, media, products, transactions, tokens and integrations after transfer. Keep Marika's access only as needed. See [Sanity project and organization management](https://www.sanity.io/docs/platform-management/projects-organizations-and-billing).
+
+Katie should also have access to the Vercel project, GitHub repository, GoDaddy domain, Resend account and Stripe account. Decide who owns billing and who receives operational alerts. Never delete the old accounts or source data until the handoff is verified.
+
+## 3. Verify a sending domain and test the contact form
+
+1. Create or select Katie's Resend account. In Resend → Domains, add a sending domain or subdomain under `katielansdaleviolin.com`. Copy the exact DNS records shown by Resend; do not guess the DKIM, SPF, or MX values.
+2. In GoDaddy → Domains → `katielansdaleviolin.com` → DNS → Manage DNS records, add the records Resend supplies. Preserve all existing unrelated records and existing email routing. Do not switch nameservers or replace website records for this step. Wait for DNS propagation and use Resend's verification control.
+3. Create a Resend API key for the site and set server-only Vercel variables `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` and `ORDER_FROM_EMAIL` using a sender on the verified domain, such as `Katie Lansdale <contact@the-verified-domain>`. Set `CONTACT_RECIPIENT_EMAIL=ktlansdale@gmail.com`. Confirm the Contact page's recipient in Sanity also says `ktlansdale@gmail.com`, because it takes priority. Redeploy after changing variables.
+4. Submit a real contact form from a test deployment and have Katie confirm it arrived, including sender, subject, message, and that Reply goes to the visitor. Test invalid input and a delivery failure. Check Resend logs and spam if necessary. Do not rely on `onboarding@resend.dev` for public mail.
+
+## 4. Prepare the real checkout
+
+1. Katie creates and activates her own Stripe account, completes identity/business verification, connects her payout bank account, and reviews payment methods, taxes and statement settings in Stripe. Do not share live secret keys in chat.
+2. Deploy the launch-ready application to the intended production Vercel project. The separate `katie-lansdale-checkout-test` project is for testing; do not use its test secrets for live payments. Before changing anything, verify the intended project has the correct current code and all server-only Sanity, Supabase, Resend, and fulfillment settings.
+3. In Stripe **live mode**, create a webhook endpoint at `https://katielansdaleviolin.com/api/stripe/webhook` subscribed to `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Copy its live signing secret. Test-mode endpoint secrets and live-mode secrets are different.
+4. In the production Vercel environment set `STRIPE_SECRET_KEY` to Katie's live secret key, `STRIPE_WEBHOOK_SECRET` to the live endpoint's signing secret, `STRIPE_MODE=live`, and `SITE_URL=https://katielansdaleviolin.com` (no trailing slash). Configure the verified Resend sender and existing storage and Sanity server secrets. Redeploy. The code requires both a live key and `STRIPE_MODE=live`; test deployments should retain test keys and must not set that mode. Never expose a secret using a `NEXT_PUBLIC_` variable.
+5. Resolve fulfillment reliability before accepting payment: the current queue relies on a GitHub Actions schedule plus best-effort post-response processing. A scheduled workflow can be delayed or disabled, and it must be pointed at the correct production URL with a matching `FULFILLMENT_CRON_SECRET`. Use a dependable production retry mechanism with failure alerts and monitor pending jobs, email delivery, and Stripe webhook failures. Verify forced failures, retry, duplicate events, ZIP and individual downloads, resend, and recovery without duplicate customer emails. Configure Stripe and hosting alerts to reach someone responsible for responding.
+6. Once the domain and webhook are active, make a small real purchase with Katie's permission and confirm payment, payout account, transaction in Sanity, fulfillment email, working individual and ZIP downloads, cart clearing, and resend. Refund the test charge through Stripe if appropriate. Do not assume a test-mode payment verifies live-mode credentials or the live webhook.
+
+## 5. Connect the domain at cutover
+
+1. In the **intended production** Vercel project, open Settings → Domains and add both `katielansdaleviolin.com` and `www.katielansdaleviolin.com`, choosing the desired canonical address and redirect. Obtain the exact records and any ownership-verification instructions shown for this project. Do not assume the checkout-test deployment is the production project.
+2. Inventory or export the current GoDaddy DNS records and note how to restore the existing site. Keep all mail, verification and other unrelated records. In GoDaddy DNS, change only the website A and/or CNAME records as directed by Vercel when ready to cut over. Keep GoDaddy nameservers unless deliberately migrating every DNS record.
+3. Wait for propagation and Vercel's HTTPS certificate. Verify both domain names and redirect, site pages, Studio access, contact form, Stripe webhook and downloads. Old and new sites can coexist in DNS caches during propagation; keep the old site available until the transition is complete. [Vercel domain setup](https://vercel.com/docs/domains/set-up-custom-domain).
+
+## 6. Final operational checks
+
+- **Remove the temporary public launch guards:** after verified contact email and live checkout are configured and tested, set `PUBLIC_LAUNCH_PENDING` to `false` (or remove it) in the production Vercel environment and redeploy. This restores both the contact form and checkout. Until then, both endpoints reject submissions and the site displays coming-soon messages. Verify both after the deployment.
+- Finish the live payment and fulfillment tests above, including a failed-delivery recovery and link resend. Existing test transactions are separate from live Stripe; avoid presenting test records as live sales.
+- Confirm support/contact details, purchase/refund terms, privacy information and ownership of content and recordings. Check email deliverability and SPF/DKIM without disrupting existing mail.
+- Confirm backups, spending/usage alerts, domain renewal, HTTPS, and who receives Stripe, Vercel, GitHub, Supabase, Sanity, and Resend alerts. Check site appearance on mobile and desktop, and review CMS permissions and draft content.
+- Keep a rollback plan: restore the recorded GoDaddy website DNS records if the new site has a serious issue, but preserve payment/webhook handling for any purchases already made.

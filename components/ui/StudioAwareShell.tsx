@@ -11,18 +11,19 @@ type Props = {
   navigation: ReactNode
   footer: ReactNode
   banner: ReactNode
-  backgroundImageUrl: string
+  testCheckout: boolean
+  purchasesUnavailable: boolean
 }
 
-export default function StudioAwareShell({children, navigation, footer, banner, backgroundImageUrl}: Props) {
+export default function StudioAwareShell({children, navigation, footer, banner, testCheckout, purchasesUnavailable}: Props) {
   const pathname = usePathname()
   if (pathname === "/studio" || pathname.startsWith("/studio/")) return <div className={styles.studioShell}>{children}</div>
 
   return <>
-    <CartPanel products={[]} />
+    <CartPanel products={[]} testCheckout={testCheckout} purchasesUnavailable={purchasesUnavailable} />
     {banner}
     <PageTransition>
-      <div className={styles.pageWrapper} style={{backgroundImage: `url("${backgroundImageUrl}")`}}>
+      <div className={styles.pageWrapper}>
         <main className={styles.contentCard}>
           {navigation}
           <TransitionOverlay>{children}</TransitionOverlay>

@@ -3,11 +3,13 @@
 import {useEffect, useRef, useState, useSyncExternalStore} from "react"
 import type {KeyboardEvent as ReactKeyboardEvent, PointerEvent} from "react"
 import {createPortal} from "react-dom"
+import Link from "next/link"
 import {EMPTY_CART, readCart, subscribeToCart, writeCart} from "./cartStorage"
 import styles from "./CartPanel.module.css"
 import type {PriceQuote} from "@/lib/checkout/pricing"
+import {rememberCheckout, reconcilePendingCheckouts} from "./pendingCheckout"
 
-export default function CartPanel({products}: {products: Array<{id: string; mediaTypes: Array<"audio" | "video">}>}) {
+export default function CartPanel({products, testCheckout, purchasesUnavailable}: {products: Array<{id: string; mediaTypes: Array<"audio" | "video">}>; testCheckout: boolean; purchasesUnavailable: boolean}) {
   const [isOpen, setIsOpen] = useState(false)
   const [checkoutMessage, setCheckoutMessage] = useState("")
   const [isCheckingOut, setIsCheckingOut] = useState(false)
@@ -39,6 +41,14 @@ export default function CartPanel({products}: {products: Array<{id: string; medi
     const keepInView = () => setCartTop((top) => top === null ? null : clampTop(top))
     window.addEventListener("resize", keepInView)
     return () => window.removeEventListener("resize", keepInView)
+  }, [])
+
+  useEffect(() => {
+    const reconcile = () => {void reconcilePendingCheckouts()}
+    reconcile()
+    window.addEventListener("pageshow", reconcile)
+    window.addEventListener("focus", reconcile)
+    return () => {window.removeEventListener("pageshow", reconcile); window.removeEventListener("focus", reconcile)}
   }, [])
 
   function startDrag(event: PointerEvent<HTMLButtonElement>) {
@@ -102,8 +112,9 @@ export default function CartPanel({products}: {products: Array<{id: string; medi
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({productIds: cart.map((item) => item.id), expectedTotalCents: quote?.totalCents}),
       })
-      const body = await response.json().catch(() => null) as {message?: string; url?: string} | null
-      if (!response.ok || !body?.url) throw new Error(body?.message || "We could not start checkout. Please try again.")
+      const body = await response.json().catch(() => null) as {message?: string; url?: string; sessionId?: string} | null
+      if (!response.ok || !body?.url || !body.sessionId) throw new Error(body?.message || "We could not start checkout. Please try again.")
+      rememberCheckout(body.sessionId, cart.map((item) => item.id))
       window.location.assign(body.url)
     } catch (error) {
       setCheckoutMessage(error instanceof Error ? error.message : "We could not start checkout. Please try again.")
@@ -136,9 +147,9 @@ export default function CartPanel({products}: {products: Array<{id: string; medi
           <div className={styles.total}><span>Total</span><strong>{quote ? `$${(quote.totalCents / 100).toFixed(2)}` : quoteMessage ? "Unavailable" : "Calculating…"}</strong></div>
           {quote && quote.discountCents > 0 && <p className={styles.note}>Discounts apply to recordings already included in an earlier album. Both albums include all their recordings.</p>}
           {quoteMessage && <p className={styles.error} role="alert">{quoteMessage}</p>}
-          <button type="button" className={styles.checkout} onClick={() => void checkout()} disabled={isCheckingOut || quoteLoading || !quote}>{isCheckingOut ? "Opening checkout…" : "Checkout"}</button>
-          <p className={styles.note}>Test checkout only. No real charges will be made.</p>
-          {checkoutMessage && <p className={styles.error} role="alert">{checkoutMessage}</p>}
+          {purchasesUnavailable ? <p className={styles.note}>Purchases are coming soon.</p> : <button type="button" className={styles.checkout} onClick={() => void checkout()} disabled={isCheckingOut || quoteLoading || !quote}>{isCheckingOut ? "Opening checkout…" : "Checkout"}</button>}
+          {!purchasesUnavailable && testCheckout && <p className={styles.note}>Test checkout only. No real charges will be made.</p>}
+          {checkoutMessage && <p className={styles.error} role="alert">{checkoutMessage} If you need help, <Link href="/contact">contact us</Link>.</p>}
         </> : <p className={styles.empty}>Your cart is empty. Add an album or single to begin.</p>}
       </section>
     </div>}

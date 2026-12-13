@@ -200,6 +200,6 @@ export type SiteSettings = {
   copyright?: string
   seoTitle?: string
   seoDescription?: string
-  backgroundImage?: SanityImage
+  rockArtStrip?: SanityImage
 }
 import type {TypedObject} from "@portabletext/types"

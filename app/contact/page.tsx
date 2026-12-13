@@ -31,7 +31,7 @@ export default async function ContactPage() {
         <Image src={contactImageUrl} alt={page?.contactImage?.alt || "Violin against a soft neutral background"} fill sizes="(max-width: 800px) 100vw, 33vw" className={styles.photoImage} placeholder="blur" blurDataURL={page?.contactImage?.asset?.metadata?.lqip || warmImagePlaceholder} style={{objectPosition: page?.contactImagePosition}} />
       </div>
       <div className={styles.formPanel} aria-labelledby="contact-heading">
-        <ContactForm heading={page?.contactFormHeading} />
+        {process.env.PUBLIC_LAUNCH_PENDING === "true" ? <p>The contact form is coming soon.</p> : <ContactForm heading={page?.contactFormHeading} />}
       </div>
     </section>
     </main>

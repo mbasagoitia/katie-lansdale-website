@@ -4,7 +4,7 @@ import {client} from "@/sanity/lib/client"
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
-const TEST_RECIPIENT = "marika.basagoitia@gmail.com"
+const DEFAULT_RECIPIENT = "ktlansdale@gmail.com"
 
 type ContactPayload = {
   name?: unknown
@@ -15,6 +15,7 @@ type ContactPayload = {
 }
 
 export async function POST(request: Request) {
+  if (process.env.PUBLIC_LAUNCH_PENDING === "true") return NextResponse.json({message: "The contact form is not available yet. Please check back soon."}, {status: 503})
   const payload = await request.json().catch(() => null) as ContactPayload | null
   const name = text(payload?.name, 120)
   const email = text(payload?.email, 254)
@@ -40,15 +41,15 @@ export async function POST(request: Request) {
       subject: subject ? `Katie Lansdale website: ${subject}` : "Katie Lansdale website contact form",
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
     }),
-  })
+  }).catch(() => null)
 
-  if (!response.ok) return NextResponse.json({message: "We could not send your message. Please try again later."}, {status: 502})
+  if (!response?.ok) return NextResponse.json({message: "We could not send your message. Please try again later."}, {status: 502})
   return NextResponse.json({ok: true})
 }
 
 async function contactRecipient(): Promise<string> {
   const cmsRecipient = await client.withConfig({useCdn: false}).fetch<string | null>(`*[_id == "page-contact"][0].contactRecipientEmail`).catch(() => null)
-  return cmsRecipient && isEmail(cmsRecipient) ? cmsRecipient : process.env.CONTACT_RECIPIENT_EMAIL || TEST_RECIPIENT
+  return cmsRecipient && isEmail(cmsRecipient) ? cmsRecipient : process.env.CONTACT_RECIPIENT_EMAIL || DEFAULT_RECIPIENT
 }
 
 function text(value: unknown, maxLength: number): string {

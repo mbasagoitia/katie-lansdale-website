@@ -38,6 +38,7 @@
     "@supabase/supabase-js": "^2.116.0",
     "@types/pdfkit": "^0.17.7",
     "@types/qrcode": "^1.5.6",
+    "fflate": "0.8.3",
     "next": "16.5.1",
     "next-sanity": "^13.2.1",
     "pdfkit": "^0.20.2",
