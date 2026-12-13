@@ -77,7 +77,7 @@ function ItemImage({image}: {image?: NewsItem["image"]}) {
 
 function LinkedTitle({title, href}: {title: string; href?: string}) {
   const url = externalUrl(href)
-  return url ? <a href={url} target="_blank" rel="noreferrer">{title} <span aria-hidden="true">↗</span></a> : title
+  return url ? <a href={url} target="_blank" rel="noreferrer">{title} <span aria-hidden="true">↗︎</span></a> : title
 }
 
 function groupEventsByMonth(events: HighlightedEvent[]) {

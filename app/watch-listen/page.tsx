@@ -114,7 +114,7 @@ function AlbumFeature({product, products}: {product: Product; products: Product[
       <p className={styles.meta}>{releaseMeta(product)}</p>
       {product.shortDescription && <p className={styles.description}>{product.shortDescription}</p>}
       <p className={styles.trackCount}>{product.recordings.length} {product.recordings.length === 1 ? "recording" : "recordings"}</p>
-      <Link href={albumHref} className={styles.albumDetailsLink}>View tracks &amp; previews <span aria-hidden="true">→</span></Link>
+      <Link href={albumHref} className={styles.albumDetailsLink}>View tracks &amp; previews <span aria-hidden="true">→︎</span></Link>
       <PurchaseAction product={product} replaceIds={products.filter((item) => item._id !== product._id && item.productKind !== "album" && item.recordings.length > 0 && item.recordings.every((recording) => product.recordings.some((track) => track._id === recording._id))).map((item) => item._id)} />
     </div>
   </article>

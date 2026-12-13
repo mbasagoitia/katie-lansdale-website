@@ -140,5 +140,5 @@ function EventCard({event}: {event: TrioEvent | LionsGateCalendarEvent}) {
 }
 
 function ExternalLink({href, children, className, showIcon = true}: {href: string; children: React.ReactNode; className?: string; showIcon?: boolean}) {
-  return <a className={className} href={externalUrl(href)} target="_blank" rel="noreferrer">{children}{showIcon && <span aria-hidden="true"> ↗</span>}</a>
+  return <a className={className} href={externalUrl(href)} target="_blank" rel="noreferrer">{children}{showIcon && <span aria-hidden="true"> ↗︎</span>}</a>
 }

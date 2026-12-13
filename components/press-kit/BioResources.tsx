@@ -31,8 +31,8 @@ export default function BioResources({bios}: Props) {
       {bios.map((bio) => <article className={styles.card} key={bio.id}>
         <h3>{bio.title}</h3>
         <div className={styles.actions}>
-          <button type="button" onClick={() => setActiveBio(bio)}>View biography <span aria-hidden="true">↗</span></button>
-          <a href={`/api/press-kit/bio/${bio.id}`}>Download PDF <span aria-hidden="true">↓</span></a>
+          <button type="button" onClick={() => setActiveBio(bio)}>View biography <span aria-hidden="true">↗︎</span></button>
+          <a href={`/api/press-kit/bio/${bio.id}`}>Download PDF <span aria-hidden="true">↓︎</span></a>
         </div>
       </article>)}
     </div>
@@ -48,7 +48,7 @@ export default function BioResources({bios}: Props) {
         <div className={styles.modalBody}>
           {activeBio.paragraphs.map((paragraph, index) => <p key={`${activeBio.id}-${index}`}>{paragraph}</p>)}
         </div>
-        <a className={styles.modalDownload} href={`/api/press-kit/bio/${activeBio.id}`}>Download PDF <span aria-hidden="true">↓</span></a>
+        <a className={styles.modalDownload} href={`/api/press-kit/bio/${activeBio.id}`}>Download PDF <span aria-hidden="true">↓︎</span></a>
       </section>
     </div>, document.body)}
   </>

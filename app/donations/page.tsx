@@ -75,7 +75,7 @@ function DonationCard({option, generatedQrCode}: {option: DonationOption; genera
       {option.organization && <p className={styles.organization}>{option.organization}</p>}
       <h2>{option.title}</h2>
       {option.description ? <p className={styles.description}>{option.description}</p> : <p className={styles.comingSoon}>Donation details will be added soon.</p>}
-      {donationIsReady ? <a className={styles.button} href={donationUrl} target="_blank" rel="noreferrer">{option.linkLabel || "Donate online"} <span aria-hidden="true">↗</span></a> : <span className={styles.pending}>{option.linkLabel || "Donation link coming soon"}</span>}
+      {donationIsReady ? <a className={styles.button} href={donationUrl} target="_blank" rel="noreferrer">{option.linkLabel || "Donate online"} <span aria-hidden="true">↗︎</span></a> : <span className={styles.pending}>{option.linkLabel || "Donation link coming soon"}</span>}
     </div>
 
     {showQrPanel && <aside className={styles.qrPanel} aria-label={donationIsReady ? `Donate to ${option.title} from your phone` : undefined}>

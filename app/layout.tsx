@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Cormorant_Garamond, Inter, Roboto } from "next/font/google";
 import "./globals.css";
 import Banner from "@/components/ui/banner/banner";
@@ -16,6 +16,8 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-cormorant" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const roboto = Roboto({ variable: "--font-roboto", subsets: ["latin"] });
+
+export const viewport: Viewport = {themeColor: "#f5f1eb"};
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings()

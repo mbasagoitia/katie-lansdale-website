@@ -51,7 +51,7 @@ export default async function AlbumPage({params}: PageProps) {
     <div className={styles.stoneStrip} aria-hidden="true" />
     <div className={styles.page}>
     <div className={styles.shopNavigation}>
-      <Link href="/watch-listen" className={styles.backLink}>← Back to Watch / Listen</Link>
+      <Link href="/watch-listen" className={styles.backLink}>←︎ Back to Watch / Listen</Link>
     </div>
 
     <section className={styles.hero}>

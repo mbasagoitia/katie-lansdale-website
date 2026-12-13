@@ -28,8 +28,8 @@
   .feature { grid-template-columns: 1fr; grid-template-areas: "heading" "image" "link"; background: transparent; }
   .featureCopy { display: contents; }
   .feature h2 { grid-area: heading; margin: 0 0 20px; font-size: clamp(2rem, 8vw, 3rem); }
-  .featureImage, .featureReversed .featureImage { grid-area: image; order: 0; }
-  .featureImage, .featureReversed .featureImage { mask-image: none; }
+  .featureImage, .featureReversed .featureImage { grid-area: image; order: 0; width: 100%; min-height: 180px; }
+  .featureImage, .featureReversed .featureImage { -webkit-mask-image: none; mask-image: none; }
   .feature a { grid-area: link; justify-self: start; }
 }
 

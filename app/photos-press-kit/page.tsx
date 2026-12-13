@@ -68,14 +68,14 @@ export default async function PhotosPressKitPage() {
           <figcaption>— {review.attribution}</figcaption>
         </figure>)}
       </div>
-      <Link className={styles.allReviewsLink} href="/reviews">Read all reviews <span aria-hidden="true">→</span></Link>
+      <Link className={styles.allReviewsLink} href="/reviews">Read all reviews <span aria-hidden="true">→︎</span></Link>
     </section>
 
     <section className={styles.resources} aria-label="Press kit contact information">
       <p className={styles.label}>For presenters & media</p>
       <div className={styles.resourceHeading}>
         <h2>Get in touch</h2>
-        <Link href="/contact">Contact <span aria-hidden="true">→</span></Link>
+        <Link href="/contact">Contact <span aria-hidden="true">→︎</span></Link>
       </div>
       <p className={styles.resourceCopy}>{page?.pressKitContactDescription || "For booking, interview requests, additional materials, or permission to use press images, please get in touch."}</p>
     </section>

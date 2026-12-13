@@ -40,7 +40,7 @@ export default async function Home() {
       {features.map((feature, index) => { const rawHref = feature.href?.trim(); const href = rawHref?.startsWith("/") && !rawHref.startsWith("//") && !rawHref.includes("\\") ? rawHref : externalUrl(rawHref); return <Fragment key={feature._key}><FeatureReveal className={`${styles.feature} ${index % 2 ? styles.featureReversed : ""}`}>
         <div className={styles.featureCopy}>
           <h2>{feature.title}</h2>
-          {href && feature.label?.trim() && (href.startsWith("/") ? <Link href={href}>{feature.label.trim()} <span aria-hidden="true">→</span></Link> : <a href={href}>{feature.label.trim()} <span aria-hidden="true">→</span></a>)}
+          {href && feature.label?.trim() && (href.startsWith("/") ? <Link href={href}>{feature.label.trim()} <span aria-hidden="true">→︎</span></Link> : <a href={href}>{feature.label.trim()} <span aria-hidden="true">→︎</span></a>)}
         </div>
         <div className={styles.featureImage}>{feature.image && <Image src={feature.image} alt={feature.alt} fill sizes="(max-width: 700px) 100vw, 50vw" />}</div>
       </FeatureReveal>{index === 0 && <FeatureReveal as="div" className={styles.featuredReveal}><FeaturedInBar items={featuredIn} /></FeatureReveal>}</Fragment>})}

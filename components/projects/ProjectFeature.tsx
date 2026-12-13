@@ -41,7 +41,7 @@ export default function ProjectFeature({card, reversed = false, priority = false
       {card.category && <p className={styles.category}>{card.category}</p>}
       <h2>{card.title}</h2>
       {card.description && <p className={styles.description}>{card.description}</p>}
-      {(hasLink || hasDetails) && <span className={styles.linkLabel}>{card.linkLabel || "Learn more"} <span aria-hidden="true">{hasLink ? "↗" : "→"}</span></span>}
+      {(hasLink || hasDetails) && <span className={styles.linkLabel}>{card.linkLabel || "Learn more"} <span aria-hidden="true">{hasLink ? "↗︎" : "→︎"}</span></span>}
     </div>
   </>
 
