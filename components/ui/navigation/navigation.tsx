@@ -35,10 +35,10 @@ export default function Navigation({siteTitle = "Katie Lansdale", tagline = "Vio
     return (
         <nav ref={navRef} className={styles.nav}>
             <div className={styles.navInner}>
-                <div className={styles.logo}>
+                <Link href="/" className={styles.logo} onClick={closeMenu} aria-label={`${displayTitle} — Home`}>
                     <h1>{displayTitle}</h1>
                     <span>{displayTagline.toUpperCase()}</span>
-                </div>
+                </Link>
                 <button
                     className={styles.menuButton}
                     onClick={() => setMenuOpen(!menuOpen)}

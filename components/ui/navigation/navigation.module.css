@@ -46,6 +46,7 @@ body:has([data-contact-redesign]) .logo span { color: #61584e; }
 }
 
 .logo {
+    text-decoration: none;
     color: #5c3a21;
     z-index: 20;
     text-align: center;
