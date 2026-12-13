@@ -16,6 +16,10 @@ Please **don’t send me your passwords, verification codes, bank details, or AP
 
 4. **Sanity — where you’ll edit the website.** Go to [sanity.io](https://www.sanity.io/), choose **Get started**, and create an account. Let me know when you’re signed in. I’ll help connect you to the existing website content, so there’s no need to create a new website.
 
+5. **GoDaddy — for ownership of your website address.** Go to [godaddy.com](https://www.godaddy.com/), select **Sign In**, then **Create an Account**. Let me know the email address on your new account. I can then start moving `katielansdaleviolin.com` to you, and GoDaddy will email you an invitation to accept it. We’ll check renewal and billing together.
+
+6. **Vercel — for hosting the website.** Go to [vercel.com/signup](https://vercel.com/signup) and create an account. Let me know once it’s ready. We’ll review hosting ownership and costs together; commercial websites require an appropriate paid hosting plan.
+
 For the Supabase and Sanity handoff, I may ask you to invite **marika.basagoitia@gmail.com** from inside the account. I’ll guide you through that once the accounts are ready.
 
 You may also see a request for billing information. Please don’t feel you need to choose a paid plan right away—we can review any costs together first. Once the accounts are ready, I’ll finish connecting everything and test it with you.

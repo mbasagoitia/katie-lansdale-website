@@ -19,6 +19,10 @@ Treat the existing token as exposed: it appeared in diagnostic output, including
 
 Katie should also have access to the Vercel project, GitHub repository, GoDaddy domain, Resend account and Stripe account. Decide who owns billing and who receives operational alerts. Never delete the old accounts or source data until the handoff is verified.
 
+**Domain ownership:** Katie creates a GoDaddy account. In the current account's Domain Portfolio, select the domain and choose Transfer → Transfer to another GoDaddy account. Enter Katie's account email and send the request; Katie must accept the invitation within ten days. Verify her contact details, renewal payment method and auto-renewal afterward. GoDaddy says an account transfer preserves existing DNS records, but connected products do not transfer with the domain. Recheck the site and DNS after the move. [GoDaddy's account-transfer instructions](https://www.godaddy.com/help/transfer-my-domain-to-another-godaddy-account-822).
+
+**Hosting plan:** The existing Vercel team is on Hobby, which Vercel limits to personal, non-commercial use. Review and arrange a suitable commercial plan or hosting provider before running the business site and accepting sales; do not make a paid-plan purchase without Katie's agreement. [Vercel fair-use guidelines](https://vercel.com/docs/limits/fair-use-guidelines).
+
 ## 3. Verify a sending domain and test the contact form
 
 1. Create or select Katie's Resend account. In Resend → Domains, add a sending domain or subdomain under `katielansdaleviolin.com`. Copy the exact DNS records shown by Resend; do not guess the DKIM, SPF, or MX values.
