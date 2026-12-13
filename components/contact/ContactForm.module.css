@@ -13,9 +13,10 @@
 .form input:focus, .form textarea:focus { outline: 0; border-color: #a86c34; background: #fffdf9; box-shadow: 0 0 0 3px rgba(168, 108, 52, .13); }
 .form button { justify-self: start; border: 1px solid #7b4220; border-radius: 4px; padding: 15px 23px; background: #7b4220; box-shadow: 0 6px 13px rgba(92, 58, 33, .15); color: #fffaf5; cursor: pointer; font: inherit; font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease; }
 .form button:hover:not(:disabled), .form button:focus-visible { background: #9d5e28; box-shadow: 0 9px 16px rgba(92, 58, 33, .2); transform: translateY(-1px); }
-.form button:disabled { cursor: wait; opacity: .65; }
+.form button:disabled { cursor: not-allowed; opacity: .65; }
 .honeypot { position: absolute; overflow: hidden; width: 1px; height: 1px; clip: rect(0 0 0 0); white-space: nowrap; }
 .status { min-height: 1.5em; margin: -9px 0 0; color: #4a6a42; font-size: .95rem; font-weight: 600; }
+.notice { margin: -9px 0 0; color: #57524d; font-size: .95rem; line-height: 1.5; }
 .error { color: #9b3f32; }
 @media (max-width: 600px) { .fieldRow { grid-template-columns: 1fr; } }
 

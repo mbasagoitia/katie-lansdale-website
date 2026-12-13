@@ -5,12 +5,13 @@ import styles from "./ContactForm.module.css"
 
 type FormStatus = "idle" | "sending" | "success" | "error"
 
-export default function ContactForm({heading = "Send a note"}: {heading?: string}) {
+export default function ContactForm({heading = "Send a note", unavailable = false}: {heading?: string; unavailable?: boolean}) {
   const [status, setStatus] = useState<FormStatus>("idle")
   const [message, setMessage] = useState("")
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (unavailable) return
     const form = event.currentTarget
     const formData = new FormData(form)
     setStatus("sending")
@@ -45,7 +46,7 @@ export default function ContactForm({heading = "Send a note"}: {heading?: string
     <label><span className={styles.fieldLabel}>Subject</span><input name="subject" placeholder="Subject" maxLength={180} /></label>
     <label><span className={styles.fieldLabel}>Message <b aria-hidden="true">*</b></span><textarea name="message" required rows={7} maxLength={5000} /></label>
     <label className={styles.honeypot} aria-hidden="true">Company<input name="company" tabIndex={-1} autoComplete="off" /></label>
-    <button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send message"}</button>
-    <p className={`${styles.status} ${status === "error" ? styles.error : ""}`} aria-live="polite">{message}</p>
+    <button type="submit" disabled={unavailable || status === "sending"} aria-describedby={unavailable ? "contact-unavailable" : undefined}>{status === "sending" ? "Sending…" : "Send message"}</button>
+    {unavailable ? <p id="contact-unavailable" className={styles.notice}>The contact form is temporarily unavailable. Please check back soon.</p> : <p className={`${styles.status} ${status === "error" ? styles.error : ""}`} aria-live="polite">{message}</p>}
   </form>
 }
