@@ -1,0 +1,6 @@
+.container { position: relative; width: 100%; }
+.container video::-webkit-media-controls-start-playback-button { display: none; -webkit-appearance: none; }
+.play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.play span { display: grid; width: 66px; height: 66px; place-items: center; border: 1px solid rgba(255, 250, 245, .85); border-radius: 50%; color: #fffaf5; background: rgba(47, 27, 13, .72); }
+.play svg { width: 29px; height: 29px; margin-left: 3px; }
+.play:focus-visible { outline: 3px solid #a66731; outline-offset: 3px; }

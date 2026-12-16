@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import type {SanityImageSource} from "@sanity/image-url"
 import AddToCartButton from "@/components/music/AddToCartButton"
+import VideoPreview from "@/components/VideoPreview"
 import SinglesTabs from "@/components/music/SinglesTabs"
 import RefreshListings from "@/components/music/RefreshListings"
 import {IncludedMovementCheckbox, MovementCheckbox, PieceButton} from "@/components/music/PieceSelection"
@@ -185,7 +186,7 @@ function Preview({recording, label, compact = false}: {recording: Product["recor
   return <div className={`${styles.preview} ${compact ? styles.previewCompact : ""}`}>
     {label && <p>{label}</p>}
     {recording.mediaType === "video"
-      ? <video className={styles.video} controls preload="metadata" poster={recording.previewPoster} src={url}>Your browser does not support video previews.</video>
+      ? <VideoPreview className={styles.video} poster={recording.previewPoster} src={url} />
       : <audio className={styles.audio} controls preload="metadata" src={url}>Your browser does not support audio previews.</audio>}
   </div>
 }

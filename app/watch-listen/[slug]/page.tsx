@@ -4,6 +4,7 @@ import Link from "next/link"
 import {notFound} from "next/navigation"
 import type {SanityImageSource} from "@sanity/image-url"
 import AddToCartButton from "@/components/music/AddToCartButton"
+import VideoPreview from "@/components/VideoPreview"
 import RefreshListings from "@/components/music/RefreshListings"
 import {MovementCheckbox, PieceButton} from "@/components/music/PieceSelection"
 import {getProductBySlug, getProducts} from "@/sanity/data/products"
@@ -127,7 +128,7 @@ function Preview({recording}: {recording: Recording}) {
 
   return <div className={styles.preview}>
     {recording.mediaType === "video"
-      ? <video controls preload="metadata" poster={recording.previewPoster} src={previewUrl}>Your browser does not support video previews.</video>
+      ? <VideoPreview poster={recording.previewPoster} src={previewUrl} />
       : <audio controls preload="metadata" src={previewUrl}>Your browser does not support audio previews.</audio>}
   </div>
 }
